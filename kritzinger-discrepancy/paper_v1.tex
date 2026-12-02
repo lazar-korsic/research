@@ -1,18 +1,19 @@
 \documentclass[11pt,a4paper]{amsart}
-\usepackage[a4paper,margin=30mm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amssymb,mathtools}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Discrepancy bounds for Kritzinger's greedy sequence},pdfauthor={Lazar Korsić}}
-\newtheorem{theorem}{Theorem}[section]
+\usepackage{enumitem}
+\setlist{nosep,topsep=3pt}
+\hypersetup{pdftitle={Discrepancy bounds for Kritzinger's greedy sequence},pdfauthor={GPT-6.2 Astra}}
+\newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\ind}{\mathbf{1}}
-\title{Discrepancy bounds for Kritzinger's greedy sequence}
-\author{Lazar Korsi\'c}
+\title[Discrepancy bounds for Kritzinger's sequence]{Discrepancy bounds for\\ Kritzinger's greedy sequence}
+\author{GPT-6.2 Astra}
 \date{November 23, 2026}
-\subjclass[2020]{11K38}
+\subjclass[2020]{Primary 11K38.}
 \keywords{Star discrepancy, greedy sequences, integrated discrepancy}
 \begin{document}
 \begin{abstract}
@@ -76,16 +77,6 @@ Sections~\ref{sec:chord} and~\ref{sec:mom} instead retain both endpoints
 and control the interpolation error of $H_N$. This gives an estimate
 on the frequency of large differences between neighboring cell averages,
 which suffices for the finite moments.
-
-\paragraph{Provenance and author responsibility.}
-I asked OpenAI's ChatGPT models to investigate Kritzinger's problem.
-The models carried out the mathematical investigation, developed the
-proofs, wrote and ran the computational checks, and drafted this
-manuscript. My role is to review the arguments and references and to
-take responsibility for the version I release. This draft precedes
-completion of my review.
-% After personal verification, the author may replace the last two sentences by:
-% I have checked the arguments and references and take responsibility for this version.
 
 \section{What global minimization implies}\label{sec:cone}
 Write $S_m(a,b)=(H_m(b)-H_m(a))/(b-a)$ for the mean discrepancy on
@@ -262,7 +253,11 @@ Divide by $k$ and use $(k+1)/k\le2$. This gives
 $A\le5+4\log_2(M/(k+1))$, as required. The case $k=0$ is immediate.
 \end{proof}
 Integrating the tail against $pA^{p-1}\,dA$ with $p=d\ge1$, and using $z_i\le2$,
-shows that $M^{-1}\sum_{i<M}|z_i|^d\le C_d$ uniformly in $M,N$.
+shows that
+\[
+ M^{-1}\sum_{i<M}|z_i|^d\le C_d
+\]
+uniformly in $M,N$.
 
 Let $U_j$ be the function of dyadic cell means at level $j$. On a
 parent cell the two child means are $U_j-V_j$ and $U_j+V_j$, where

@@ -1,0 +1,1073 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep,topsep=3pt}
+\hypersetup{pdftitle={Minimizing interpoint distance variance in Euclidean and hyperbolic spaces},pdfauthor={GPT-6.2 Sol}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\Hh}{\mathbb H}
+\newcommand{\dd}{\,d}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\vol}{\operatorname{vol}}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf{1}}
+\title[Interpoint distance variance]{Minimizing interpoint distance variance\\ in Euclidean and hyperbolic spaces}
+\author{GPT-6.2 Sol}
+\date{December 2, 2026}
+\subjclass[2020]{Primary 60D05; Secondary 52A40, 26D15.}
+\keywords{Geometric probability, interpoint distance, variance, bounded density, negative type, hyperbolic geometry}
+
+\begin{document}
+\begin{abstract}
+We investigate the variance of the distance between independent uniform
+points in sets of prescribed volume. In Euclidean dimension $n$, the ball
+is the unique minimizer for $1\le n\le4$, whereas for $n\ge5$ it is not
+locally minimizing. In all higher dimensions a minimizer exists, and every
+minimizer is a concentric spherical annulus. Exact polynomial computations
+prove uniqueness in odd dimensions $5$ through $41$; an asymptotic analysis
+also proves uniqueness for all sufficiently large dimensions and determines
+the limiting volume of the central hole. In real hyperbolic space of
+curvature $-1$, balls uniquely minimize for sufficiently small volumes in
+dimensions two through four, but cease even to be locally minimizing for
+sufficiently large volumes in every dimension $n\ge2$. The minimum among
+concentric hyperbolic annuli is attained at every prescribed volume.
+General hyperbolic existence and a single global transition volume remain
+open in this work.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main results}
+The planar problem was posed on Math Stack Exchange in 2021 \cite{MSE}.
+For a probability law $P$ on a metric space $(E,d)$, let
+\[
+ m(P)=\iint d(x,y)\dd P(x)\dd P(y),\qquad
+ V(P)=\Var(d(X,Y)),\qquad X,Y\stackrel{\rm iid}{\sim}P.
+\]
+We use the extended definition $V(P)=\inf_{c\in\R}\E(d(X,Y)-c)^2$;
+it is infinite if the second distance moment is infinite. Write $\omega_n$
+for the volume of the Euclidean unit ball. We generally work in the relaxed
+class of probability densities bounded by $1/v$, where $v$ is the prescribed
+volume. This contains the uniform laws of all measurable sets of volume $v$.
+The related unconstrained mean-distance problem was studied by
+Buja, Logan, Reeds and Shepp \cite{BLRS}; see also \cite{BGTZ}.
+
+\begin{theorem}[Euclidean classification]\label{th:euclidean}
+For every $v>0$, the variance minimum over densities $0\le f\le 1/v$
+in $\R^n$ is attained. For $1\le n\le4$ the only minimizers, up to
+translation and null sets, are uniform laws on balls of volume $v$.
+For $n\ge5$ every minimizer is uniform on a spherical annulus with
+positive inner radius; the ball is not a local minimizer even among
+sets of volume $v$ in symmetric-difference distance.
+\end{theorem}
+\begin{theorem}[Annular parameters]\label{th:asymmain}
+Normalize $v=\omega_n$ and write $a^n=t$, $b^n=1+t$ for the inner and
+outer radii of an optimal annulus. In each odd dimension $5\le n\le41$
+the optimal $t$ is unique. As $n\to\infty$, every optimal $t=t_n$ tends
+to the unique positive root $t_*$ of
+\[
+ (2t_*+1)\log(1+1/t_*)=3,\qquad t_*=0.0823707272761\ldots.
+\]
+The optimal variance is
+\[
+ \frac1{2n}+\frac{0.137344760025\ldots}{n^2}+o(n^{-2}).
+\]
+Moreover, the optimal $t$ is unique for all sufficiently large $n$.
+\end{theorem}
+\begin{theorem}[Hyperbolic results]\label{th:hypmain}
+In $\Hh^n$ of curvature $-1$, for $n=2,3,4$ and sufficiently small
+prescribed volume, the unique minimizer up to isometry and null sets is
+a geodesic ball, even in the relaxed density class. For every $n\ge2$
+and sufficiently large volume, geodesic balls are not local minimizers.
+For each $n\ge2$ and every prescribed volume, the minimum over
+concentric geodesic annuli (including balls) is attained.
+\end{theorem}
+
+\section{Euclidean preliminaries}\label{sec:prelim}
+When the second distance moment is finite, the second moment about a
+fixed point is finite (use Fubini to select one point with finite
+integral of squared distance, then the triangle inequality).
+Translate to centroid zero, and put $I(P)=\int |x|^2\dd P(x)$. Then
+\begin{equation}\label{eq:variance}
+ V(P)=2I(P)-m(P)^2.
+\end{equation}
+\begin{lemma}[Negative type]\label{lem:negative}
+For laws $P,Q$ of finite first moment on $\R^n$, let
+$U_Q(x)=\int|x-y|\dd Q(y)$. Then
+\begin{equation}\label{eq:negative}
+ m(P)-m(Q)\le 2\int U_Q\dd(P-Q),
+\end{equation}
+strictly if $P\ne Q$.
+\end{lemma}
+\begin{proof}
+For a signed measure $\sigma$ of zero mass on $\R$, the layer identity
+$|s-t|=\int(\ind_{s\le z}-\ind_{t\le z})^2\dd z$ implies
+\[
+ \iint |s-t|\dd\sigma(s)\dd\sigma(t)
+ =-2\int \sigma(({-\infty},z])^2\dd z.
+\]
+Fubini is justified by the finite first absolute moment. In $\R^n$,
+$|x|$ is a positive constant times the spherical average of $|x\cdot u|$.
+Apply the identity to the projections of $P-Q$ and integrate. If equality
+holds, the projected laws coincide for almost all directions and hence,
+by continuity of characteristic functions, for every direction. The laws
+coincide by uniqueness of characteristic functions. Expansion proves
+\eqref{eq:negative}.
+\end{proof}
+In the following sections we use $Q_r$ for uniform probability measure
+on the centered Euclidean ball of radius $r$.
+\section{The planar case}\label{sec:plane}
+\subsection{The uniform disk and its potential}
+Let $Q_t$ denote uniform probability measure on the centered disk
+$B_t$ of radius $t>0$. Put
+\[
+ a=\frac{128}{45\pi}.
+\]
+The disk moments are
+\begin{equation}\label{eq:diskmom}
+ I(Q_t)=\frac{t^2}{2},\qquad m(Q_t)=at.
+\end{equation}
+For completeness, the first identity is immediate by polar integration.
+For the second it suffices by scaling to take $t=1$. The overlap area
+of two unit disks with centers distance $r\in[0,2]$ apart is
+\[
+ C(r)=2\arccos(r/2)-\frac r2\sqrt{4-r^2}.
+\]
+The difference of two independent uniform unit-disk points has density
+$C(|z|)/\pi^2$ on $B_2$. Since $C'(r)=-\sqrt{4-r^2}$ for $0<r<2$,
+integration by parts gives
+\[
+ m(Q_1)=\frac2\pi\int_0^2 r^2C(r)\,dr
+ =\frac{2}{3\pi}\int_0^2 r^3\sqrt{4-r^2}\,dr
+ =\frac{128}{45\pi}.
+\]
+
+\begin{lemma}[Disk potential]\label{lem:potential}
+Write $U_{Q_t}(x)=u_t(|x|)$. Then, for all $r\ge0$,
+\begin{equation}\label{eq:radial}
+ u_t'(r)\le \frac rt,\qquad
+ u_t(r)\le \frac{2t}{3}+\frac{r^2}{2t}.
+\end{equation}
+In particular, $r\mapsto u_t(r)-r^2/(2t)$ is nonincreasing.
+\end{lemma}
+\begin{proof}
+The distributional identity $\Delta |x|=1/|x|$ holds on $\R^2$:
+away from zero it follows by differentiation, and the boundary term
+on a circle of radius $\varepsilon$ tends to zero as
+$\varepsilon\downarrow0$. Convolving with the disk density gives
+\[
+ \Delta U_{Q_t}(x)=\frac{1}{\pi t^2}\int_{B_t}\frac{dy}{|x-y|}
+ \le \frac{1}{\pi t^2}\int_{B_t}\frac{dy}{|y|}=\frac2t.
+\]
+For the inequality, translate the domain of integration by $-x$ and
+compare with $B_t$. The part outside $B_t$ has the same area as the
+missing part inside $B_t$; the integrand is at most $1/t$ on the
+former and at least $1/t$ on the latter.
+The second distributional derivatives of $|x|$ are locally integrable
+and have magnitude bounded by a constant times $1/|x|$. Their
+convolutions with the bounded, compactly supported disk density are
+continuous, by continuity of translations in local $L^1$. Thus the
+potential is $C^2$, and radial differentiation is justified. In
+particular $u_t'(0)=0$. For $r>0$ we have
+\[
+ (ru_t'(r))'=r\Delta U_{Q_t}(x)\le 2r/t,
+ \qquad |x|=r.
+\]
+Integration from zero proves the derivative bound. The other bound
+follows by integration once more, using $u_t(0)=2t/3$.
+\end{proof}
+
+\subsection{Two comparisons}
+Normalize $M=1$ for now. Put $R=\pi^{-1/2}$, $Q=Q_R$, and write
+$I=I(P)$, $m=m(P)$, $I_0=I(Q)$ and $m_0=m(Q)$, with $P$ centered.
+Thus $Q$ has density $\ind_{B_R}$, $I_0=R^2/2$ and $m_0=aR$.
+
+\begin{lemma}[Comparison with the disk]\label{lem:diskcompare}
+If $P$ has density $0\le f\le1$, then
+\begin{equation}\label{eq:inertia}
+ I\ge I_0,
+\end{equation}
+with equality only for $f=\ind_{B_R}$ almost everywhere. Moreover,
+\begin{equation}\label{eq:comparison}
+ I-I_0\ge R(m-m_0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $g=f-\ind_{B_R}$. It has integral zero, is nonpositive inside
+$B_R$, and is nonnegative outside. Consequently
+\[
+ I-I_0=\int (|x|^2-R^2)g(x)\,dx\ge0.
+\]
+The integrand is nonnegative everywhere and strictly positive wherever
+$g\ne0$ off the boundary circle, proving the equality assertion.
+By Lemma~\ref{lem:potential}, the function
+$\phi(r)=u_R(r)-r^2/(2R)$ is nonincreasing. Hence
+\[
+ \int\phi(|x|)g(x)\,dx
+ =\int(\phi(|x|)-\phi(R))g(x)\,dx\le0.
+\]
+Lemma~\ref{lem:negative} now gives
+\[
+ m-m_0\le 2\int u_R(|x|)g(x)\,dx
+ \le \frac{I-I_0}{R},
+\]
+as required.
+\end{proof}
+
+\begin{lemma}[Universal bound]\label{lem:universal}
+Let $P$ be any centered probability measure on $\R^2$ with finite
+second moment. Set $b=4/3-a$. Then
+\begin{equation}\label{eq:universal}
+ m(P)^2\le 4bI(P).
+\end{equation}
+In particular, since $0<b<1/2$,
+\begin{equation}\label{eq:universalV}
+ \Var(|X-Y|)\ge \left(\frac1{2b}-1\right)m(P)^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Compare $P$ with $Q_t$ for arbitrary $t>0$. By
+Lemmas~\ref{lem:negative} and \ref{lem:potential} and
+\eqref{eq:diskmom},
+\begin{align*}
+ m(P)&\le 2\int U_{Q_t}(x)\,dP(x)-m(Q_t)\\
+ &\le \frac{I(P)}t+\left(\frac43-a\right)t.
+\end{align*}
+If $I(P)>0$, take $t=\sqrt{I(P)/b}$. If $I(P)=0$, the law is a
+point mass and the bound holds trivially. The stated range of $b$
+follows, for example, from $3<\pi<22/7$. Finally apply
+\eqref{eq:variance}.
+\end{proof}
+
+\begin{remark}
+The universal bound is not sharp. The result of \cite{BLRS} implies
+the stronger planar inequality $m(P)^2\le (\pi^2/6)I(P)$. The weaker
+bound \eqref{eq:universal} already suffices for the argument below.
+\end{remark}
+
+\subsection{Proof of planar optimality}
+For the normalized problem $M=1$, the disk has variance
+\begin{equation}\label{eq:V0}
+ V_0=2I_0-m_0^2=R^2(1-a^2)
+ =\frac1\pi-\frac{16384}{2025\pi^3}.
+\end{equation}
+Write $V=2I-m^2$. We distinguish three ranges of $m$.
+
+\smallskip\noindent
+\emph{Case 1: $m\le m_0$.}
+By \eqref{eq:inertia},
+\[
+ V\ge 2I_0-m^2\ge 2I_0-m_0^2=V_0.
+\]
+Equality forces $I=I_0$, hence $f=\ind_{B_R}$ almost everywhere.
+
+\smallskip\noindent
+\emph{Case 2: $m_0<m<2R-m_0$.}
+By \eqref{eq:comparison},
+\begin{align*}
+ V-V_0&=2(I-I_0)-(m^2-m_0^2)\\
+ &\ge (m-m_0)(2R-m_0-m)>0.
+\end{align*}
+
+\smallskip\noindent
+\emph{Case 3: $m\ge 2R-m_0$.}
+The universal bound \eqref{eq:universalV} gives
+\[
+ V\ge R^2\left(\frac1{2b}-1\right)(2-a)^2
+ >R^2(1-a^2)=V_0.
+\]
+To verify the strict comparison, multiply the difference of the
+coefficients of $R^2$ by $2b>0$ and substitute $b=4/3-a$:
+\[
+ (1-2b)(2-a)^2-2b(1-a^2)
+ =\frac{-21a^2+50a-28}{3}.
+\]
+The bounds $3<\pi<22/7$ imply $448/495<a<1$. The polynomial
+$p(a)=-21a^2+50a-28$ is increasing on this interval and satisfies
+$p(448/495)=4172/81675>0$.
+
+\smallskip
+Since $a<1$, the three ranges cover every possible $m$. This proves
+the theorem for $M=1$, including the equality assertion. For general
+$M>0$, put $X'=\sqrt M X$, $Y'=\sqrt M Y$. The density of $X'$ is
+$M^{-1}f(x/\sqrt M)\le1$, and
+$\Var(|X'-Y'|)=M\Var(|X-Y|)$. Applying the normalized result and
+scaling the equality case back proves Theorem~\ref{th:euclidean}.
+
+
+\section{Radial concavity and the dimensions three and four}
+Normalize $v=\omega_n$. Set $Q=Q_1$, $I_0=n/(n+2)$,
+$m_0=m(Q)$ and $t=I(P)-I_0$. The density constraint gives $t\ge0$,
+with equality only for $P=Q$, since
+$\int(|x|^2-1)\dd(P-Q)\ge0$ and the integrand with respect to the
+signed density has nonnegative sign everywhere.
+
+\begin{lemma}[Radial potential]\label{lem:radialconc}
+For a rotationally invariant probability law $P$ of finite first moment
+in $\R^n$, $n\ge3$, the function $g(s)=U_P(\sqrt{s}e_1)$ is concave
+on $[0,\infty)$. If $n\ge4$ and $P$ has bounded density, it is strictly
+concave.
+\end{lemma}
+\begin{proof}
+In distributions, $F=\Delta U_P=(n-1)|\cdot|^{-1}*P$ is radial
+and superharmonic: $\Delta |x|^{-1}=-(n-3)|x|^{-3}$ for $n>3$,
+whereas in $n=3$ it is $-4\pi\delta_0$. A smooth radial superharmonic
+function is nonincreasing by integrating its radial Laplacian. One may
+first mollify $P$ radially, so that the argument applies to smooth
+potentials, and then pass to the locally uniform limit of the distance
+potentials (the mollification changes them by at most the mean
+mollifier radius). For the smooth potentials, radial integration gives
+\begin{equation}\label{eq:gprime}
+ g'(s)=\frac12\int_0^1 z^{n-1}F(z\sqrt{s})\dd z.
+\end{equation}
+This proves concavity. For a bounded density and $n\ge4$, both
+$|\cdot|^{-1}*P$ and $|\cdot|^{-3}*P$ are continuous, by local
+integrability and boundedness of the density, with tails controlled by
+the total mass. The radial identity gives
+$F'(r)=-(n-1)(n-3)r^{1-n}\int_0^r u^{n-1}(|\cdot|^{-3}*P)(u e_1)\dd u<0$
+for $r>0$. Thus $g'$ is strictly decreasing.
+\end{proof}
+
+Let $u_n=U_Q(e_1)$, $k_n=u_n-n/(n+1)$. Polar coordinates about $e_1$
+(the ray in an inward direction of inward cosine $h$ has length $2h$)
+and the beta integral give
+\begin{equation}\label{eq:ballconstants}
+ u_n=\frac{2n}{n+1}\frac{\Gamma((n+2)/2)\Gamma(n)}
+ {\Gamma((n+1)/2)\Gamma(n+1/2)},\qquad
+ U_Q(0)=\frac n{n+1},\qquad m_0=\frac{2n}{2n+1}u_n.
+\end{equation}
+For the last formula, differentiate the unnormalized double integral of
+$|x-y|$ on two balls of radius $r$: its homogeneity is $2n+1$ and its
+boundary derivative at $r=1$ is $2n\omega_n^2 u_n$.
+By concavity the secant line joining $s=0,1$ is below $g$ inside and
+above $g$ outside. The sign of $P-Q$ on these regions and
+Lemma~\ref{lem:negative} give
+\begin{equation}\label{eq:secant}
+ m(P)\le m_0+2k_nt.
+\end{equation}
+A complementary bound is supplied by the uniform sphere law $S$.
+Its mean distance is
+\[
+ h_n=\frac{2\Gamma(n-1)\Gamma(n/2)}
+ {\Gamma(n-1/2)\Gamma((n-1)/2)},\qquad b_n=h_n^2<2.
+\]
+Indeed, $W=(1-C)/2$ for the inner product $C$ of independent uniform
+unit vectors has the beta law with parameters $(n-1)/2,(n-1)/2$,
+and the distance is $2\sqrt W$. Strict Jensen gives $b_n<2$.
+Applying Lemmas~\ref{lem:negative} and \ref{lem:radialconc} to the sphere
+of radius $\sqrt{I(P)}$ and Jensen to its potential yields
+\begin{equation}\label{eq:sphere}
+ m(P)^2\le b_n I(P),\qquad V(P)\ge (2-b_n) I(P).
+\end{equation}
+(The zero-moment case is immediate.) Thus $m(P)^2\le m_0^2+2t$ follows
+from \eqref{eq:secant} for $0\le t\le A_n=(2-4k_nm_0)/(4k_n^2)$,
+and from \eqref{eq:sphere} for $t\ge B_n=(b_n I_0-m_0^2)/(2-b_n)$.
+
+For $n=3$ the constants are $m_0=36/35$, $k_3=9/20$, $b_3=16/9$.
+Here $A_3=104/567$ and $B_3=48/1225$, so the intervals strictly overlap.
+For every $t>0$ one of the bounds is strict in the required comparison.
+This proves uniqueness in dimension three.
+
+For $n=4$ we have
+\[
+ m_0=\frac{16384}{4725\pi},\quad k_4=\frac{2048}{525\pi}-\frac45,
+ \quad b_4=\frac{4096}{225\pi^2}.
+\]
+Here $A_4>0.063$, $B_4<0.074$, but $A_4<B_4$.
+We improve the secant bound. In this dimension,
+$\Delta F=-3|\cdot|^{-3}*Q$. The convolution of two radial decreasing
+nonnegative functions is radial decreasing (by the layer-cake
+representation and monotonicity of intersection volumes of balls).
+Polar integration about $e_1$ gives
+$\int |e_1-y|^{-3}\dd Q(y)=16/(3\pi)$.
+Thus $\Delta F\le-16/\pi$ in the unit ball and $F'(r)\le-4r/\pi$
+for $r\le1$. Differentiating \eqref{eq:gprime} gives
+$g''(s)\le-1/(6\pi)$ for $0<s<1$. Moreover, boundary-centered polar
+integration gives $U_Q'(1)=(n+1)u_n/(2n)$ (the integrand for the
+radial derivative is the inward cosine); hence $k_4-g'(1)>1/20$.
+It follows that the secant underestimates $g(s)$ inside by at least
+$s(1-s)/(12\pi)$, and overestimates it outside by at least $(s-1)/20$.
+Write $\eta=P-Q$, $t_i=\int_{|x|<1}(1-|x|^2)\dd(-\eta)$,
+$t_o=\int_{|x|>1}(|x|^2-1)\dd\eta$; then $t=t_i+t_o$.
+The $Q$-mass of $|x|^2\le1/10$ is $1/100$, and $-\eta\le Q$ inside.
+Consequently the improvement over the secant integral is at least
+\[
+ L\ge \frac{t_i-1/100}{120\pi}+\frac{t_o}{20}.
+\]
+To avoid multiplying a negative quantity by a smaller coefficient,
+use $L\ge 0.0026\max(0,t_i-0.01)+0.05t_o$.
+In particular $L\ge0.0026(t-0.01)$, and
+\begin{equation}\label{eq:improved}
+ m(P)\le m_0+2k_4t-0.0052(t-0.01).
+\end{equation}
+On $[0.063,0.074]$ the convex function
+$m_0+2k_4t-\sqrt{m_0^2+2t}$ has endpoint values less than $0.00026$,
+whereas $0.0052(t-0.01)\ge0.0002756$. These are strict rational
+comparisons using $3.1415926<\pi<3.1415927$ (or squaring the
+positive sides). Thus \eqref{eq:improved} is strict in the desired
+comparison throughout the remaining interval. This proves the
+four-dimensional assertion, including uniqueness.
+
+\paragraph{Dimension one.}
+For the centered law with quantile function $F^{-1}$, the mean distance
+is $2\int_0^1(2u-1)F^{-1}(u)\dd u$, by integration on $0<u<w<1$.
+Cauchy--Schwarz gives $m^2\le4I/3$, hence $V\ge2I/3\ge2I_0/3$.
+The interval attains equality, and equality in the inertia inequality
+forces the interval law. All the Euclidean results scale by
+$(v/\omega_n)^{2/n}$ in variance.
+
+\section{Instability of balls in higher dimensions}\label{sec:hole}
+For $\epsilon\ge0$ let $P_\epsilon$ be uniform on
+$\{\epsilon^{1/n}\le |x|\le(1+\epsilon)^{1/n}\}$.
+All these sets have volume $\omega_n$. The normalized signed variation
+$(P_\epsilon-Q)/\epsilon$ converges weakly to $S-\delta_0$, where $S$
+is uniform on the unit sphere. Its total variation is $2$ and the
+support remains bounded. Thus $I'(0^+)=1$ and
+$m'(0^+)=2k_n$ (the quadratic signed-measure term is $O(\epsilon^2)$).
+Consequently
+\begin{equation}\label{eq:hole}
+ V'(0^+)=2-4m_0k_n.
+\end{equation}
+In dimension five, $u_5=80/63$, $m_0=800/693$, and the derivative is
+$-62/3969<0$.
+For the general sign, set $p_n(u)=u^2-nu/(n+1)-(2n+1)/(4n)$.
+By \eqref{eq:ballconstants}, $V'(0^+)<0$ iff $p_n(u_n)>0$.
+The recurrence $u_{n+2}=q_nu_n$ has multiplier
+\[
+ q_n=\frac{4(n+2)^2(n+1)}{(n+3)(2n+1)(2n+3)}.
+\]
+Writing $p_{n+2}(q_nu)=q_n^2p_n(u)+A u+B$,
+we have
+\[
+ A=-\frac{12(n+1)(n+2)^3}{(n+3)^2(2n+1)^2(2n+3)^2},
+\]
+\[
+ B+2A=\frac{16n^6+168n^5+670n^4+1391n^3+1760n^2+1387n+512}
+ {4n(n+2)(n+3)^2(2n+1)^2(2n+3)^2}>0.
+\]
+As $0<u_n\le2$, positivity propagates by two dimensions. The second
+base case is $u_6=163840/(40425\pi)$, which gives $p_6(u_6)>0$
+using $\pi<22/7$ and the fact that $p_6$ increases at and above the
+resulting lower bound. This proves instability for every $n\ge5$.
+
+\section{Existence and shape of Euclidean minimizers}\label{sec:annuli}
+For $n\ge5$, take a centered minimizing sequence in the relaxed class.
+By \eqref{eq:sphere} its second moments are bounded. Tightness gives a
+weakly convergent subsequence; the density bound is closed under weak
+convergence, the centroid is preserved by uniform first-moment
+integrability, the first distance moment is continuous for the same
+reason, and the second moment is lower semicontinuous. Hence a relaxed
+minimizer $P$ exists.
+
+The map $P\mapsto m(P)$ is strictly concave by the strict negative-type
+identity. More explicitly, for the rotational average $\overline P$,
+integrate \eqref{eq:negative} for each rotated law against the invariant
+law $\overline P$. The linear term integrates to zero and the strict
+inequality applies unless almost every rotation fixes $P$. Continuity of
+rotations then gives invariance under all rotations. Since averaging
+preserves $I$, it decreases $V$ strictly unless $P$ was radial.
+
+For a radial minimizer, variation along any admissible density $Q'$
+shows that $P$ minimizes the linear functional with integrand
+\[
+ \Phi(x)=|x|^2-2m(P)U_P(x).
+\]
+Indeed the derivative of $V$ along $(1-\epsilon)P+\epsilon Q'$ is
+$2\int\Phi\dd(Q'-P)$, even without imposing a centroid constraint,
+since the derivative of the squared centroid vanishes at zero.
+By Lemma~\ref{lem:radialconc}, $s\mapsto\Phi(\sqrt{s}e_1)$ is strictly
+convex; it tends to infinity since $U_P(x)\le |x|+\E|Y|$.
+Choose the threshold $\lambda$ such that the sublevel set has volume
+$\omega_n$: the level sets have measure zero, and the sublevel volume
+increases continuously from zero to infinity. Comparing densities on
+opposite sides of this level proves that the unique linear minimizer is
+the saturated density on the sublevel set. Thus $P$ is uniform on a
+ball or annulus, and Section~\ref{sec:hole} excludes balls.
+The relaxed minimum is therefore attained by an admissible set, and
+every minimizer among sets is also a relaxed minimizer. This completes
+Theorem~\ref{th:euclidean}.
+
+\section{Exact annular optimization in odd dimensions}\label{sec:exact}
+Let $q=a/b\in[0,1)$, so $b=(1-q^n)^{-1/n}$. For radii $r\ge s$,
+let $K_n(r,s)=\E|rU-sW|$ for independent uniform unit vectors $U,W$.
+In odd dimension $n$ we have
+\begin{equation}\label{eq:angularpoly}
+ K_n(r,s)=r\sum_{j=0}^{(n-1)/2} c_{n,j}(s/r)^{2j},\qquad
+ c_{n,j}=\frac{(-1/2)_j((1-n)/2)_j}{(n/2)_j j!},
+\end{equation}
+where $(z)_j$ is the rising factorial. For example this follows by
+integrating $(1-2zC+z^2)^{1/2}$ against the angular density proportional
+to $(1-C^2)^{(n-3)/2}$: substituting $C=1-2w$ in the beta integral
+and using the quadratic transformation of the Gauss hypergeometric
+function gives ${}_2F_1(-1/2,(1-n)/2;n/2;z^2)$. Alternatively its
+Taylor coefficients are obtained by expanding the integrand at zero
+and using $\E C^{2j}=(1/2)_j/(n/2)_j$. The identity extends to $z=1$
+by continuity.
+Integrate \eqref{eq:angularpoly} twice with radial density $nr^{n-1}$
+on $[q,1]$, and define the polynomial
+\[
+ M_n(q)=2n^2\sum_{j=0}^{(n-1)/2}\frac{c_{n,j}}{n+2j}
+ \left[\frac{1-q^{2n+1}}{2n+1}
+ -\frac{q^{n+2j}(1-q^{n+1-2j})}{n+1-2j}\right].
+\]
+The variance after scaling to volume $\omega_n$ is
+\begin{equation}\label{eq:vnq}
+ V_n(q)=\frac{1}{(1-q^n)^{2/n}}
+ \left[\frac{2n(1-q^{n+2})}{(n+2)(1-q^n)}
+ -\frac{M_n(q)^2}{(1-q^n)^4}\right].
+\end{equation}
+For even $n$, the same angular beta integral and radial integration
+still give a one-dimensional optimization, without the finite
+polynomial simplification.
+
+Put $D=1-q^n$. On $0<q<1$, the derivative in \eqref{eq:vnq} has the
+sign of the rational-coefficient polynomial
+\[
+ P_n(q)=2n(1-q^2)D^3-2M_n(q)\frac{M_n'(q)}{q^{n-1}}D
+ -(4n+2)M_n(q)^2.
+\]
+The quotient $M_n'(q)/q^{n-1}$ is a polynomial. For each odd $n$ from
+5 through 41, exact arithmetic gives $P_n=(1-q)^4 H_n$ with
+$\deg H_n=4n-4$. For $d=\deg H_n$ the coefficients in ascending order
+of $(1+z)^d H_n(z/(1+z))$ have exactly one sign change after zeros
+are omitted; the first is negative and the last positive. Appendix
+\ref{app:code} gives the complete reproducible rational-arithmetic
+check. Descartes' rule of signs and the intermediate value theorem give
+exactly one root on $0<q<1$, and the derivative has negative sign before
+and positive sign after it. This proves uniqueness in these dimensions.
+
+In dimension five, in particular,
+\[
+ K_5(r,s)=r+\frac{2s^2}{5r}-\frac{s^4}{35r^3},\quad
+ M_5(q)=\frac{800}{693}-\frac53 q^5-\frac57q^7
+ +\frac5{63}q^9+\frac{265}{231}q^{11}.
+\]
+The root of the degree-sixteen polynomial $H_5$ gives the exact
+characterization. Numerically the ratio is $q=0.2293197771\ldots$,
+the radii are $a=0.2293488738\ldots$, $b=1.0001268828\ldots$, and
+$V_5=0.095926637362\ldots$, compared with $0.095929403289\ldots$
+for the ball. The numerical values are not used in the proof.
+
+\section{High-dimensional asymptotics}\label{sec:asym}
+Instead use $t=a^n$ as parameter, so the random radius is
+$R=(t+U)^{1/n}$ with $U$ uniform on $[0,1]$. Let
+\[
+ L(t)=\E\log(t+U),\qquad S(t)=\Var(\log(t+U)).
+\]
+We prove the expansion
+\begin{equation}\label{eq:asym}
+ V_n(t)=\frac1{2n}+\frac{7/16+L(t)+S(t)}{n^2}+o(n^{-2}),
+\end{equation}
+uniformly for $t$ in compact subsets of $[0,\infty)$, and with two
+$t$-derivatives on compact subsets of $(0,\infty)$.
+
+Write $Z_i=\log(t+U_i)$, $R_i=e^{Z_i/n}$, $A=R_1^2+R_2^2$,
+$\alpha=2R_1R_2/A$, and $C$ for the independent angular inner product.
+The distance is $\sqrt A\sqrt{1-\alpha C}$. Angular symmetry and the
+beta moments $\E C^2=1/n$, $\E C^4=3/[n(n+2)]$, $\E C^6=O(n^{-3})$
+give, uniformly for $0\le\alpha\le1$,
+\begin{align*}
+ \E_C\sqrt{1-\alpha C}&=1-\frac{\alpha^2}{8n}
+ -\frac{15\alpha^4}{128n(n+2)}+O(n^{-3}),\\
+ \Var_C(\sqrt{1-\alpha C})&=\frac{\alpha^2}{4n}
+ +\frac{7\alpha^4}{32n^2}+O(n^{-3}).
+\end{align*}
+The first follows by Taylor expansion to degree five on $|C|\le1/2$;
+the remaining angular probability is exponentially small, since the
+angular density is proportional to $(1-C^2)^{(n-3)/2}$. The second uses
+$\E_C(1-\alpha C)=1$. On bounded $t$ intervals the $Z_i$ have uniform
+moments of every fixed order and an exponentially decreasing negative
+tail, since $\Pr(Z_i<-z)\le e^{-z}$ for $z\ge0$. Thus Taylor expansion
+of the radii (or truncation at $|Z_i|\le n^{1/8}$ followed by expansion)
+gives in every fixed finite $L^p$,
+\begin{align*}
+ A&=2+\frac{2(Z_1+Z_2)}n+O_{L^p}(n^{-2}),\quad
+ \alpha=1+O_{L^p}(n^{-2}),\\
+ \sqrt A&=\sqrt2\left(1+\frac{Z_1+Z_2}{2n}\right)+O_{L^p}(n^{-2}).
+\end{align*}
+These imply
+\begin{align*}
+ \E\Var(D\mid R_1,R_2)&=\frac1{2n}+\frac{7/16+L(t)}{n^2}
+ +O(n^{-3}),\\
+ \Var(\E[D\mid R_1,R_2])&=\frac{S(t)}{n^2}+O(n^{-3}).
+\end{align*}
+The latter follows by expanding the conditional mean in $L^2$ to order
+$n^{-1}$; the constant angular correction $-\sqrt2/(8n)$ has no effect
+on its variance. The sum proves \eqref{eq:asym}.
+
+For clarity, the differentiated expansion is justified as follows.
+On $t\in[\delta,T]$ with $\delta>0$, the $Z_i$ and their first two
+$t$-derivatives are uniformly bounded. All radial Taylor remainders
+therefore have the same orders in the $C^2$ norm. On $|C|\le1/2$ the
+angular Taylor remainder after degree five and its first two
+$t$-derivatives are bounded by a constant times $|C|^6$ (the parameter
+$\alpha$ and its derivatives are bounded). On the exceptional angular
+set use
+\[
+ D^2=(R_1-R_2)^2+2R_1R_2(1-C).
+\]
+The first two $t$-derivatives of $R_1-R_2$ are bounded by a constant
+times $|R_1-R_2|$ on $[\delta,T]$, by the mean value theorem in the
+$U$ coordinate and the formula for derivatives of $(t+U)^{1/n}$.
+The same relative bounds hold for $R_1R_2$. Consequently
+$|\partial_t^j D^2|\le C_\delta D^2$ for $j=1,2$, and
+$|\partial_t^j D|\le C'_\delta D$ wherever $D>0$. This controls all
+exceptional angular integrals and their derivatives by exponentially
+small quantities. It also permits differentiation under the integral.
+Thus the two conditional-moment expansions and their remainders hold
+with two derivatives on $[\delta,T]$.
+
+Now let $t_n$ be any optimal parameter. The spherical bound
+\eqref{eq:sphere} and the angular expansion for a unit sphere give
+\[
+ V_n(t_n)\ge(2-b_n)t_n^{2/n},\qquad
+ 2-b_n=\frac1{2n}+\frac7{16n^2}+O(n^{-3}).
+\]
+Comparison with $V_n(0)$ in \eqref{eq:asym} gives
+$t_n^{2/n}\le1+O(1/n)$ and hence $t_n$ is bounded. Every subsequential
+limit minimizes $J=L+S$ by the uniform expansion. For $t>0$,
+\[
+ L=(t+1)\log(t+1)-t\log t-1,\quad
+ S=1-t(t+1)\ell^2,\qquad \ell=\log(1+1/t).
+\]
+Therefore $J'=\ell[3-(2t+1)\ell]$. The function $(2t+1)\ell$
+strictly decreases from infinity to $2$: putting $x=1/(2t+1)$,
+it is $2\operatorname{artanh}(x)/x$, strictly increasing in $x$ by its
+power series. Thus $J$ has exactly one minimum, $t_*>0$, and
+$J''(t_*)>0$. It follows that $t_n\to t_*$; the $C^2$ expansion
+establishes strict convexity on a fixed neighborhood of $t_*$ for
+all sufficiently large $n$. Since all global minimizers lie there,
+the optimal parameter is eventually unique.
+Finally,
+\[
+ \left(\frac{a_n}{b_n}\right)^n\to\frac{t_*}{1+t_*},\qquad
+ n\left(1-\frac{a_n}{b_n}\right)\to\log(1+1/t_*).
+\]
+The two limits are approximately $0.0761021388$ and $2.5756789099$.
+The coefficient in the minimum variance is $7/16+J(t_*)$, whereas
+$J(0)=0$ for the ball. The improvement over the ball is asymptotic to
+$0.300155239975\ldots/n^2$. This proves Theorem~\ref{th:asymmain}.
+
+\section{Hyperbolic balls and annuli at large radius}\label{sec:hyplarge}
+From now on the ambient space is real hyperbolic space $\Hh^n$ of
+sectional curvature $-1$, and $n\ge2$. We use the radial volume element
+$\sigma_{n-1}\sinh^{n-1}r\dd r$, where $\sigma_{n-1}=n\omega_n$.
+For radial coordinates $r,s$ and angle $\theta$, put
+$w=\sin^2(\theta/2)$. The hyperbolic cosine rule reads
+\begin{equation}\label{eq:hypcos}
+ \cosh d=\cosh(r+s)w+\cosh(r-s)(1-w).
+\end{equation}
+In particular, $r+s+\log w-\log 2\le d\le r+s$, and for fixed
+$w>0$ we have $d-r-s\to\log w$ as $\min(r,s)\to\infty$.
+The bounds and the beta density of $w$ imply convergence in every
+fixed finite $L^p$ for independent uniform angles whenever the radii
+converge to infinity in probability. The limiting angular variance is
+\begin{equation}\label{eq:limitvar}
+ \Lambda_n=\Var(\log W)=\psi_1((n-1)/2)-\psi_1(n-1),
+\end{equation}
+where $W\sim\operatorname{Beta}((n-1)/2,(n-1)/2)$ and $\psi_1$ is the
+trigamma function (differentiate the log of the beta moment formula).
+For example $\Lambda_2=\pi^2/3$, $\Lambda_3=1$ and
+$\Lambda_4=\pi^2/3-11/4$.
+
+\begin{proposition}\label{prop:largelimits}
+The variance of the geodesic ball of radius $R$ converges, as $R\to\infty$,
+to $\Lambda_n+2/(n-1)^2$. The variance of concentric annuli of any fixed
+volume with inner radius tending to infinity converges to $\Lambda_n$.
+\end{proposition}
+\begin{proof}
+The radial deficit $R-r$ for a uniform point in the ball converges to
+an exponential variable of rate $n-1$: divide the volume of the ball
+of radius $R-x$ by that of radius $R$. The ratio is bounded by a
+constant times $e^{-(n-1)x}$ for $0\le x\le R$, $R\ge1$, by the
+radial volume formula. Thus the first two deficit moments converge.
+The two deficits and the angular term $\log W$ are mutually independent.
+Using the $L^2$ convergence above proves the ball limit. For an annulus
+of fixed volume $v$ and inner radius $R$, the thickness
+$\delta_R$ is $O(v e^{-(n-1)R})$, so both radii differ from $R$ by
+$o(1)$ and the same angular convergence proves the second limit.
+\end{proof}
+In particular, for sufficiently large ball volume the ball is beaten
+by some concentric annulus of the same volume (choose that fixed
+volume, then let the annulus radius grow).
+
+\begin{proposition}[Local instability]\label{prop:hypinstab}
+For every $n\ge2$, balls of sufficiently large radius are not local
+minimizers at fixed volume in symmetric-difference distance.
+\end{proposition}
+\begin{proof}
+Write $Q_R$ for the hyperbolic ball law and $m_R=m(Q_R)$. The first
+variation along the volume-preserving removal of a central ball of
+relative volume $\epsilon$ and addition of an outer shell of the same
+volume is
+\[
+ V'(0^+)=2(W_R(x_R)-W_R(o)),\qquad
+ W_R(x)=\int(d(x,y)-m_R)^2\dd Q_R(y),
+\]
+where $d(o,x_R)=R$. This follows by expanding both double integrals,
+as in Section~\ref{sec:hole}; the signed variation divided by
+$\epsilon$ converges to the uniform boundary law minus the central
+point mass, has bounded total variation, and all kernels are bounded
+on the relevant compact set for fixed $R$.
+By Proposition~\ref{prop:largelimits} and its proof, $m_R=2R+O(1)$.
+The radial deficit and angular bounds from \eqref{eq:hypcos} imply
+$W_R(x_R)=O(1)$. At the center $d(o,Y)=R-O_{L^2}(1)$, hence
+$W_R(o)=R^2+O(R)$. Therefore $V'(0^+)=-2R^2+O(R)<0$ for large $R$.
+\end{proof}
+
+\begin{proposition}[Annular attainment]\label{prop:hypannulus}
+For every fixed $v>0$ there exists a finite-radius concentric geodesic
+annulus of volume $v$ whose variance is strictly less than $\Lambda_n$.
+In particular the minimum over concentric annuli, including balls,
+is attained.
+\end{proposition}
+\begin{proof}
+For independent uniform points on the geodesic sphere of radius $R$,
+write $X=\log\sin(\theta/2)$ and
+$f_R(x)=2\operatorname{arsinh}(\sinh R\,e^x)$. The distance equals
+$f_R(X)$, and $0<f_R'(x)<2$. Thus by the independent-copy identity for
+variance, $\Var(f_R(X))<\Var(2X)=\Lambda_n$.
+We need quantitative bounds on the gap. For $x<y$,
+\[
+ 4(y-x)^2-(f_R(y)-f_R(x))^2
+ \ge 2(y-x)\int_x^y(2-f_R'(z))\dd z.
+\]
+On any fixed compact interval of $z$, $2-f_R'(z)$ is bounded below
+by a positive constant times $e^{-2R}$ for large $R$. Choosing $x,y$
+in two disjoint fixed intervals of negative real numbers having
+positive angular probability, separated by a fixed gap, gives
+$\Lambda_n-\Var(f_R(X))\ge c_ne^{-2R}$. In dimension two a stronger
+bound follows by choosing $x\in[-R-2,-R-1]$, $y\in[-1,-1/2]$:
+$y-x\ge cR$ and the integral over $[-R-1,-R]$ has a positive lower
+bound, while the first interval has probability at least $c'e^{-R}$
+(the density of $\sin(\theta/2)$ near zero is positive and bounded).
+This gives a gap at least $c''Re^{-R}$.
+
+Now thicken the sphere to the annulus with inner radius $R$ and outer
+radius $T=R+\delta_R$ of volume $v$. For radii $r,s\in[R,T]$,
+\eqref{eq:hypcos} gives the distance as a function of $x$:
+\[
+ f_{r,s}(x)=\operatorname{arcosh}(\cosh(r-s)+2\sinh r\sinh s\,e^{2x}).
+\]
+Its derivative, writing $p=2\sinh r\sinh s\,e^{2x}$, is
+$2p/\sqrt{(\cosh(r-s)+p)^2-1}$. It is bounded above by
+$2\sqrt{p/(p+2)}$, which is at most $f_T'(x)$ by $r,s\le T$.
+The independent-copy identity therefore bounds the conditional angular
+variance by $\Var(f_T(X))$. The conditional angular mean varies by
+at most $2\delta_R$ as the radii vary, by the triangle inequality
+along radial geodesics. Its variance is $O(\delta_R^2)$.
+The law of total variance now gives
+\[
+ V(A_R)\le \Var(f_T(X))+O(v^2e^{-2(n-1)R}).
+\]
+For $n\ge3$ the error is $o(e^{-2R})$; for $n=2$ it is $o(Re^{-R})$.
+The quantitative gaps above (with $T=R+o(1)$) imply $V(A_R)<\Lambda_n$
+for sufficiently large finite $R$. The variance varies continuously
+with inner radius, including zero, by radial quantile parametrization
+and dominated convergence on compact parameter intervals.
+Proposition~\ref{prop:largelimits} gives the limit at infinity, strictly
+above the value of some finite parameter. Hence the minimum is attained.
+\end{proof}
+
+\section{Global optimality of small hyperbolic balls}\label{sec:hypsmall}
+We give a perturbative argument in the relaxed class, not assuming
+radial symmetry of an optimizer. It uses the negative type of real
+hyperbolic distance, see Robertson \cite{Robertson} or Lyons \cite{Lyons}.
+Thus the comparison \eqref{eq:negative} holds also for hyperbolic
+first-distance potentials.
+
+\begin{lemma}[Small variance controls scale]\label{lem:hypcompact}
+For each $n\ge2$ there exists $c_n>0$ such that every probability
+law on $\Hh^n$ with finite second distance moment satisfies
+\[
+ V(P)\ge c_n\min(m(P)^2,1).
+\]
+\end{lemma}
+\begin{proof}
+Put $N=n+2$ and $m=m(P)>0$ (the case $m=0$ is trivial). In the
+hyperboloid model the matrix $G_{ij}=\cosh d(x_i,x_j)$ of any $N$
+points has rank at most $n+1$. The matrix $G_0$ with diagonal $1$
+and off-diagonal $\cosh m$ is invertible, with eigenvalues
+$1+(N-1)\cosh m$ and $1-\cosh m$. Its least singular value is
+$\cosh m-1$. There is an absolute constant $C$ such that for
+$|d-m|\le\delta\min(m,1)$, $0<\delta\le1/2$,
+\[
+ |\cosh d-\cosh m|\le C\delta(\cosh m-1).
+\]
+Indeed the mean value theorem bounds the left side by
+$\delta\min(m,1)\sinh(m+\delta\min(m,1))$, and its ratio to
+$\delta(\cosh m-1)$ is bounded on $0<m<\infty$ by its finite limits
+at zero and infinity and continuity. Choose $\delta$ so that
+$NC\delta<1$. If every off-diagonal pair satisfied the distance
+condition, the operator norm of $G-G_0$ would be smaller than the
+least singular value of $G_0$, contradicting singularity. For $N$
+independent points of law $P$, Chebyshev and the union bound then give
+$1\le\binom N2 V(P)/(\delta^2\min(m^2,1))$. This proves the claim.
+\end{proof}
+
+\begin{lemma}[Existence and localization]\label{lem:hyplocal}
+For all sufficiently small $R>0$ the relaxed density problem with
+$v=\vol(B_R)$ has a minimizer. Every relaxed minimizer, after an
+isometry, is supported in $B_{CR}$ for some constant $C$ independent
+of $R$.
+\end{lemma}
+\begin{proof}
+The ball is admissible and has variance at most $4R^2$. For a
+minimizing sequence with variance at most $5R^2$, Lemma
+\ref{lem:hypcompact} implies $m=O(R)$ and $\E d(X,Y)^2=O(R^2)$,
+provided $R$ is small enough. Fubini gives a center $o$ about which
+$\int d(o,x)^2\dd P(x)=O(R^2)$. Translate it to a fixed origin using
+an isometry. By properness of hyperbolic space and Markov's inequality,
+the sequence is tight. The density constraint is closed under weak
+convergence (test nonnegative compactly supported continuous functions).
+The second distance moment is lower semicontinuous and the first
+is continuous by uniform integrability from the bounded second
+moments about $o$. This yields a relaxed minimizer; it too satisfies
+the moment bounds and admits such a center.
+
+For localization, variation along an arbitrary admissible law of
+bounded support gives the linearized integrand
+$W_P(x)=\int(d(x,y)-m)^2\dd P(y)$. On $B_{2R}(o)$ this is $O(R^2)$
+uniformly, by the moment bounds and triangle inequality. Also
+$\E d(x,Y)\ge d(x,o)-\E d(o,Y)$, and Jensen gives
+$W_P(x)\ge(d(x,o)-C_1 R)^2$ for $d(x,o)\ge C_1 R$, with a uniform
+$C_1$. Since $B_{2R}$ has volume greater than $v$, it contains
+positive unsaturated capacity for the density constraint. If positive
+mass lay outside $B_{CR}$ for a sufficiently large constant $C$,
+move a small portion of that mass into this capacity (using a bounded
+subset of the exterior with positive mass). This is an admissible
+signed density variation, and its derivative of $V$ equals twice the
+integral of $W_P$ against that variation, which is strictly negative.
+This contradicts minimality and proves localization.
+\end{proof}
+
+\subsection{Coordinates and kernel estimates}
+Define the radial volume coordinate $F_R$ by
+\[
+ \int_0^{F_R(r)}\sinh^{n-1}u\dd u
+ =r^n\int_0^R\sinh^{n-1}u\dd u,\qquad r\ge0.
+\]
+The map $T_R(x)=\exp_o(F_R(|x|)x/|x|)$ (with the usual interpretation
+at zero) pushes $\vol(B_R)/\omega_n$ times Euclidean Lebesgue measure
+to hyperbolic volume in the sense that its Jacobian is the constant
+$\vol(B_R)/\omega_n$. In particular the pulled-back densities are bounded
+by $1/\omega_n$, and the uniform ball law becomes $Q=Q_1$.
+Write $d_R(x,y)=d(T_R x,T_R y)/R$ and $K_R=d_R^2$.
+On every fixed bounded region, uniformly for small $R$,
+\begin{equation}\label{eq:kernelest}
+ \begin{aligned}
+ |K_R-|x-y|^2|&\le C R^2|x-y|^2,\\
+ |\nabla_x(K_R-|x-y|^2)|&\le CR^2|x-y|,\\
+ |\nabla_x^2(K_R-|x-y|^2)|&\le CR^2.
+ \end{aligned}
+\end{equation}
+To justify these, note that $F_R(r)/(Rr)$ is a smooth function of
+$(R^2,r^2)$ on bounded $r$ for small $R$, equal to one at $R=0$.
+This follows by writing the radial volume integral as $u^n h(u^2)$
+with smooth positive $h$, and using the implicit function theorem
+for the ratio. In these coordinates the rescaled metric is a smooth
+$O(R^2)$ perturbation of the Euclidean metric with all fixed-order
+derivatives bounded on compact regions. More directly, in the
+hyperboloid model the scaled squared distance is obtained from
+$\cosh d=\cosh F_R(|x|)\cosh F_R(|y|)
+-\sinh F_R(|x|)\sinh F_R(|y|)x\cdot y/(|x||y|)$.
+The function $\operatorname{arcosh}(1+z)^2$ is analytic near $z=0$,
+with expansion $2z+O(z^2)$; the quotients involving $|x|,|y|$ extend
+smoothly through zero. Thus $K_R$ is smooth in $(R^2,x,y)$ near
+$R=0$ on any fixed compact region, and equals $|x-y|^2$ at $R=0$.
+Its difference from $|x-y|^2$ and its first $x$-derivatives vanish
+on the diagonal, since both squared distances vanish to second
+order there. Taylor's theorem gives all three bounds.
+Taking square roots in \eqref{eq:kernelest} gives, off the diagonal,
+\begin{equation}\label{eq:rootest}
+ |d_R-|x-y||\le CR^2|x-y|,\quad
+ |\nabla_x(d_R-|x-y|)|\le CR^2,\quad
+ |\nabla_x^2(d_R-|x-y|)|\le CR^2/|x-y|.
+\end{equation}
+Here $K_R\asymp |x-y|^2$ uniformly, so the bounds follow by direct
+differentiation of the square root. For $n\ge2$ the last kernel is
+locally integrable, and no distributional mass arises on the diagonal:
+the first derivatives are bounded and the boundary area of a shrinking
+ball tends to zero. Integrating against $Q$ therefore gives radial
+potentials
+\[
+ U_R(x)=\int d_R(x,y)\dd Q(y),\qquad
+ Z_R(x)=\int K_R(x,y)\dd Q(y)
+\]
+whose differences from $U_Q(x)$ and $|x|^2+I_0$ have second derivative
+bounded by $CR^2$ on the bounded region. One may use weak derivatives
+and the corresponding Lipschitz gradient bounds, or continuity by
+splitting the integrals near and away from the diagonal.
+Rotational symmetry makes their gradients vanish at zero; integrating
+the radial derivative gives
+\begin{equation}\label{eq:potentialerror}
+ |E_R(x)-E_R(e_1)|\le CR^2\big||x|^2-1\big|
+\end{equation}
+for either difference $E_R=U_R-U_Q$ or $E_R=Z_R-(|x|^2+I_0)$.
+
+\subsection{Stability and exact optimality}
+Choose a relaxed minimizer $P_R$ from Lemma~\ref{lem:hyplocal}. Center
+it at its hyperbolic Fr\'echet mean $o$, which minimizes the expected
+squared distance to a point. Such a center exists by compact support
+and properness. It lies at distance $O(R)$ of the center in the
+localization lemma: the second moment at the latter center is $O(R^2)$,
+and the triangle inequality and Jensen bound the distance between
+centers. Thus localization remains valid with a larger constant.
+The first derivative of squared distance (in normal coordinates at
+$o$) gives $\int\exp_o^{-1}(y)\dd P_R(y)=0$.
+Let $P$ be the pullback by $T_R$ and put $\eta=P-Q$ and
+$t=\int(|x|^2-1)\dd\eta=I(P)-I_0$ (here $I$ denotes the uncentered
+moment in these coordinates). All laws are supported in a fixed
+Euclidean ball. We have $t\ge0$ and $t=0$ iff $P=Q$.
+Also, if $h=\eta^+(\R^n)=\eta^-(\R^n)$ then
+\begin{equation}\label{eq:tv}
+ \|\eta\|_{\TV}^2=4h^2\le 4nt.
+\end{equation}
+Indeed $\eta^-$ is supported inside the unit ball and bounded by $Q$.
+The $Q$-density of $s=|x|^2$ on $[0,1]$ is $(n/2)s^{n/2-1}\le n/2$.
+The smallest possible integral of $1-s$ against mass $h$ of such a
+density is at least $h^2/n$ (fill the interval next to $s=1$ at maximum
+density). This lower bounds $t$ and proves \eqref{eq:tv}.
+By the centering condition and the estimate $F_R(r)/(Rr)=1+O(R^2)$,
+\begin{equation}\label{eq:centering}
+ \left|\int x\dd\eta(x)\right|\le CR^2\|\eta\|_{\TV},
+\end{equation}
+since the radial factor times $x$ integrates to zero against both $P$
+and $Q$.
+
+First we establish convergence to the ball as $R\downarrow0$. On the
+fixed support, the kernels $d_R,K_R$ converge uniformly to the
+Euclidean distance and its square. Compactness yields subsequential
+weak limits of $P$, preserving the density bound; by \eqref{eq:centering}
+their centroids are zero. Since each $P_R$ has variance at most the
+ball variance, every limit is a Euclidean relaxed minimizer. For
+$n=2,3,4$ Theorem~\ref{th:euclidean} forces that limit to be $Q$.
+Consequently $t\to0$ for every sequence of such centered minimizers.
+
+For exact optimality define $m_R(P)=\iint d_R\dd P\dd P$ and
+$S_R(P)=\iint K_R\dd P\dd P$. Negative type of hyperbolic distance
+and \eqref{eq:potentialerror} give
+\[
+ m_R(P)-m_R(Q)\le2\int U_R\dd\eta\le 2(\kappa_n+CR^2)t,
+\]
+where $\kappa_2=1/2$ from Lemma~\ref{lem:potential} with unit radius,
+and $\kappa_n=k_n$ for $n=3,4$ from the secant comparison. In applying
+\eqref{eq:potentialerror}, the sign of $\eta$ ensures that
+$\int ||x|^2-1|\dd|\eta|=t$. For the squared-distance moment,
+\[
+ S_R(P)-S_R(Q)=2\int Z_R\dd\eta+\iint K_R\dd\eta\dd\eta.
+\]
+The linear term is $2t+O(R^2t)$ by \eqref{eq:potentialerror}. The
+Euclidean part of the quadratic term is $-2|\int x\dd\eta|^2$,
+which by \eqref{eq:centering} is $O(R^4t)$ in absolute value.
+The remaining part is bounded in absolute value by
+$CR^2\|\eta\|_{\TV}^2=O(R^2t)$ using \eqref{eq:kernelest}.
+Thus $S_R(P)-S_R(Q)\ge (2-CR^2)t$.
+Finally the first-distance bound and nonnegativity of the means give
+\begin{align*}
+ \frac{V(P_R)-V(B_R)}{R^2}
+ &\ge (2-CR^2)t
+ -4m_R(Q)(\kappa_n+CR^2)t-4(\kappa_n+CR^2)^2t^2\\
+ &= (2-4m_0\kappa_n-O(R^2))t-O(t^2).
+\end{align*}
+Here $m_R(Q)=m_0+O(R^2)$ by \eqref{eq:rootest}. The leading
+coefficient is positive: in dimension two it is $2-256/(45\pi)>0$;
+in dimension three it is $2-4(36/35)(9/20)>0$; in dimension four
+it is $2-4(16384/(4725\pi))(2048/(525\pi)-4/5)>0$.
+Since $t\to0$, the lower bound is strictly positive for $t>0$ and
+all sufficiently small $R$. Minimality forces $t=0$, hence $P=Q$.
+The argument applies to every relaxed minimizer, and the ball law
+is a set law. It proves global uniqueness up to isometry and null
+sets for the set problem as well. This finishes Theorem~\ref{th:hypmain}.
+
+\section{Open questions}
+The Euclidean classification of balls and the annular shape theorem
+hold in all dimensions. Uniqueness of the annular parameter in every
+individual dimension $n\ge5$ is not established here: the exact check
+covers odd dimensions 5 through 41, and the asymptotic argument gives
+an unspecified sufficiently-large threshold. A uniform analytic
+uniqueness proof or an explicit threshold together with finite checks
+would complete the uniqueness classification.
+
+In hyperbolic dimensions two through four, there is a nonempty
+small-volume regime of exact ball optimality and a large-volume regime
+of local instability. We do not prove that these regimes meet at a
+single critical volume, nor do we identify a critical volume. Also,
+annular attainment for all volumes does not imply attainment among
+arbitrary measurable sets. Rotational averaging in hyperbolic space
+need not preserve the second distance moment, so the Euclidean
+symmetrization proof does not transfer. Nonradial minimizing sequences
+with unbounded mean distance remain an obstruction to global existence
+at arbitrary prescribed volume. Identifying their limiting energies,
+and characterizing global hyperbolic minimizers, are open questions
+for the present approach.
+
+\appendix
+\section{Reproducible polynomial certificate}\label{app:code}
+The following Python code uses SymPy rational arithmetic only. It checks
+the polynomial divisibility, degree and one-sign-change certificate
+used in Section~\ref{sec:exact}, for every odd dimension from 5 to 41.
+\begin{verbatim}
+import sympy as S
+from math import comb
+q = S.Symbol('q')
+for n in range(5, 42, 2):
+    M = S.Poly(sum(
+        2*n*n*S.rf(-S.Rational(1,2),j)*S.rf(S.Rational(1-n,2),j)
+        / (S.rf(S.Rational(n,2),j)*S.factorial(j)*(n+2*j))
+        * ((1-q**(2*n+1))/S.Integer(2*n+1)
+           - q**(n+2*j)*(1-q**(n+1-2*j))/S.Integer(n+1-2*j))
+        for j in range((n+1)//2)),q)
+    D = S.Poly(1-q**n,q)
+    P = (2*n*S.Poly(1-q*q,q)*D**3
+         - 2*M*M.diff().exquo(S.Poly(q**(n-1),q))*D
+         - (4*n+2)*M*M)
+    H = P.exquo(S.Poly((1-q)**4,q))
+    d = H.degree()
+    assert d == 4*n-4
+    coeff = [sum(H.nth(j)*comb(d-j,i-j)
+                 for j in range(i+1)) for i in range(d+1)]
+    signs = [S.sign(x) for x in coeff if x]
+    assert signs[0] == -1 and signs[-1] == 1
+    assert sum(x != y for x,y in zip(signs,signs[1:])) == 1
+    print(n, d)
+\end{verbatim}
+\begin{thebibliography}{99}
+\bibitem{MSE}
+Shaq (Math Stack Exchange username),
+\emph{Minimize the variance of distances between 2 points for planar
+region of given area}, Math Stack Exchange, August 14, 2021.
+\url{https://math.stackexchange.com/questions/4224464/}.
+
+\bibitem{BLRS}
+A.~Buja, B.~F.~Logan, J.~A.~Reeds and L.~A.~Shepp,
+\emph{Inequalities and positive-definite functions arising from a
+problem in multidimensional scaling},
+Ann. Statist. \textbf{22} (1994), no.~1, 406--438.
+\href{https://doi.org/10.1214/aos/1176325376}{doi:10.1214/aos/1176325376}.
+
+\bibitem{BGTZ}
+G.~Bonnet, A.~Gusakova, C.~Th\"ale and D.~Zaporozhets,
+\emph{Sharp inequalities for the mean distance of random points in
+convex bodies}, Adv. Math. \textbf{386} (2021), 107813.
+\href{https://doi.org/10.1016/j.aim.2021.107813}{doi:10.1016/j.aim.2021.107813}.
+
+\bibitem{Robertson}
+G.~Robertson, \emph{Crofton formulae and geodesic distance in hyperbolic
+spaces}, J. Lie Theory \textbf{8} (1998), 163--172.
+\url{https://arxiv.org/abs/1302.5790}.
+
+\bibitem{Lyons}
+R.~Lyons, \emph{Hyperbolic space has strong negative type},
+Illinois J. Math. \textbf{58} (2014), 1009--1013.
+\url{https://arxiv.org/abs/1408.2600}.
+\end{thebibliography}
+\end{document}

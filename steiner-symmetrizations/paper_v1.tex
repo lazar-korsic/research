@@ -1,0 +1,1058 @@
+\documentclass[11pt,a4paper]{article}
+% Draft 8 (20 November 2026): referee-report clarifications.
+% The rotations are common to all inputs, starting indices and permitted
+% boundary histories; geometric representatives may depend on the history,
+% while the limiting measure class for a fixed input and tail does not.
+% Clarified the compact Hausdorff representative, fiberwise averaging identity,
+% fixed-radius neighborhood identification, and global Hausdorff passage.
+% No additional metrizability assumptions are introduced in Propositions 4--5.
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep,topsep=3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\title{Convergence of sequences of subspace symmetrizations\\up to rotations}
+\author{Lazar Korsi\'c}
+\date{20 November 2026}
+\hypersetup{pdftitle={Convergence of sequences of subspace symmetrizations up to rotations},
+            pdfauthor={Lazar Korsi\'c}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an arbitrary sequence of subspaces of Euclidean space we establish a
+simultaneous sequence of proper rotations under which every tail of the
+corresponding iterated centered section symmetrizations (including
+classical Steiner symmetrizations) converges in symmetric-difference measure
+and in the Hausdorff metric of complements; for bounded inputs the convergence
+also holds in the Hausdorff metric. The initial sets are Lebesgue
+measurable with finite volume, possibly unbounded; no further geometric
+regularity or recurrence assumption on the subspaces is imposed. The proof uses an
+abstract convergence principle for convex hulls of compact-group orbits,
+common alignment of Haar averages, a fiberwise Brunn--Minkowski inequality,
+and a compactness/uniqueness argument for parallel sets.
+\end{abstract}
+\noindent\textbf{Keywords:} Steiner symmetrization; convergence in shape;
+compact-group averaging; Brunn--Minkowski inequality.
+
+\section{Introduction and main theorem}
+Bianchi, Burchard, Gronchi, and Vol\v{c}i\v{c} asked in
+\cite[Open Problem~6.2]{BBGV} whether iterated Steiner symmetrizations
+of a compact set along an arbitrary sequence of directions always converge
+\emph{in shape}: whether suitable rotations make the iterates converge
+in the Hausdorff sense. Steiner symmetrization replaces each line section
+parallel to a given direction by a centered interval of equal length.
+We establish this convergence and a stronger version for centered
+symmetrizations along arbitrary subspaces of Euclidean space.
+
+Throughout, all function spaces are real, and Lebesgue measurability refers
+to the completed Lebesgue sigma algebra. We now state the set-theoretic
+conventions needed for the theorem; the geometric estimates appear in the
+next section.
+
+Fix $n\ge1$. Write $|E|_d$ (respectively $|E|_d^*$) for
+$d$-dimensional Lebesgue measure (respectively outer measure) on a
+$d$-dimensional Euclidean subspace, and $|E|$ for ambient volume.
+Let $\omega_d$ be the volume of the unit ball in $\mathbb R^d$;
+for a subspace $L$ write $B_L(s)=\{u\in L:|u|<s\}$.
+The groups $O(n)$ and $SO(n)$ consist of orthogonal transformations
+and those with determinant $1$, respectively. Write
+$\mathbb S^{n-1}=\{v\in\mathbb R^n:|v|=1\}$ for the unit sphere.
+For $X\subset\mathbb R^n$ and $r>0$, write
+\[
+ X+r=\bigcup_{x\in X}B(x,r),\qquad
+ X-r=\{x:B(x,r)\subset X\}=(X^c+r)^c.
+\]
+All radius-$r$ balls in these definitions are open; write
+$B[R]=\{x:|x|\le R\}$ for the closed centered ball and
+$\mathcal M$ for the Lebesgue measurable sets of finite $n$-volume,
+bounded or not. Put
+\[
+ N(X,Y)=|X\mathbin\triangle Y|,\quad
+ H(X,Y)=\inf\{r>0:X\subset Y+r,\ Y\subset X+r\},
+ \quad H^c(X,Y)=H(X^c,Y^c).
+\]
+The extended Hausdorff pseudometric $H$ may take the value $+\infty$;
+$H(\varnothing,\varnothing)=0$ and $H(\varnothing,A)=+\infty$ for
+nonempty $A$. It ignores the difference between a set and its closure;
+$H^c$ ignores the difference between a set and its interior.
+A set is $r$-fat if it is a union of open $r$-balls, equivalently
+$X=(X-r)+r$.
+
+For a subspace $L\le\mathbb R^n$ of dimension $d\ge1$ and
+$c\in L^\perp$ put $X_c=\{u\in L:c+u\in X\}$.
+An \emph{$L$-symmetrization} $S_LX$ is prescribed section by section.
+If $X_c=\varnothing$, its output section is empty. If $X_c$ is
+nonempty with $|X_c|_d^*=0$, the output may be empty or the centered
+singleton $\{0\}$. If $0<|X_c|_d^*=\omega_d\rho^d<\infty$,
+the output contains $B_L(\rho)$ and is contained in its closed ball;
+its subset of the boundary sphere is arbitrary. If the outer sectional
+volume is infinite, the output is all of $L$. At every application of $S_L$,
+these boundary choices may be made independently of all previous choices;
+all assertions below hold for every such history of choices. In particular,
+the correcting rotations in the main theorem depend only on $(L_i)$,
+although the geometric limit may depend on the history.
+For $L=\{0\}$, let $S_LX=X$. The result is Lebesgue measurable;
+its ambient measure is finite. Let
+$\Sigma_L=\{g\in O(n):gx=x\ \forall x\in L^\perp\}$.
+
+\begin{theorem}[Convergence up to proper rotations]\label{t:main}
+For every sequence $(L_i)_{i\ge1}$ of linear subspaces of
+$\mathbb R^n$ there exists a sequence $(g_i)_{i\ge1}$ in $SO(n)$,
+depending only on $(L_i)$, such that for every starting index $j\ge1$,
+every $X\in\mathcal M$, and every admissible history of sectional boundary
+choices, the sequence
+\[
+ g_iS_{L_i}S_{L_{i-1}}\cdots S_{L_j}X,\qquad i\ge j,
+\]
+converges in both $N$ and $H^c$, and also in $H$ if $X$ is bounded.
+For each fixed trajectory these convergences have a common measurable
+representative $T$, which may depend on $j$, $X$, and the boundary history.
+For bounded $X$ the closed representative $C=\overline T$ of its ordinary
+Hausdorff limit is compact.
+\end{theorem}
+
+\begin{corollary}[Compact Steiner inputs]\label{c:compact}
+For any sequence of Steiner directions, one sequence of proper rotations,
+depending only on the directions, aligns every starting tail from every
+compact set under every admissible history of sectional choices. Each
+aligned trajectory has a compact ordinary Hausdorff limit $C$ and
+converges to $C$ in symmetric-difference measure. It also converges in
+$H$, $H^c$, and $N$ to one measurable representative $T$ with
+$\overline T=C$. This $T$ need not itself be compact, and the geometric
+limit can depend on the boundary history.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{t:main} to one-dimensional subspaces and use the
+compact-input assertions of Lemma~\ref{l:geolimits}.
+\end{proof}
+
+For a fixed initial set and starting index, the limiting $N$-class is
+independent of the boundary history: any two histories start with
+$N$-distance zero, and \eqref{eq:contract} shows inductively that their
+outputs have zero $N$-distance at every index. This does not imply
+that their Hausdorff or complement-Hausdorff limits coincide. For example,
+with $n=1$, $X=\{0\}$, and every $L_i=\mathbb R$, retaining the null
+section's center gives a stationary singleton, whereas discarding it
+at the first step gives the empty set.
+
+For bounded nonconvex sets, support functions capture only the closed
+convex hull and cannot distinguish the sets themselves. We instead use
+a separating integral transform, together with a common alignment for
+compact-group averages, to control the symmetrized sets.
+Parallel expansions of bounded inputs and erosions of
+arbitrary finite-volume inputs yield compact geometric approximations;
+these lead to the asserted convergence in the three pseudometrics.
+The difference between expansions and erosions is necessary because
+fixed-radius expansions of unbounded finite-measure sets need not
+have finite volume. A final choice of representative reconciles the
+three limiting notions, and reflection symmetry corrects the aligners
+to proper rotations.
+
+Ulivelli \cite{Ulivelli2026} proves convergence in shape for
+Steiner symmetrization of convex bodies, with proper rotations common
+to all convex inputs and square-summable successive increments. His
+extensions also address certain symmetrizations along subspaces of
+varying dimension in the convex setting, and nonconvex compact inputs
+under \emph{Minkowski} symmetrization. Our theorem instead concerns
+centered \emph{section} symmetrization of finite-volume measurable sets,
+including nonconvex and unbounded inputs, with all starting tails
+converging in symmetric-difference measure and complement-Hausdorff
+distance (also ordinary Hausdorff distance for bounded inputs).
+We do not claim square-summability of correcting rotations.
+
+\section{Section symmetrization and parallel-set geometry}
+The first estimates concern ambient volume and one-sided differences.
+Parallel-set inclusions then connect sectional volume to geometric
+neighborhoods; the last assertion is needed to correct orientations.
+
+\begin{proposition}[Section estimates]\label{p:section}
+For all $X,Y\in\mathcal M$,
+\begin{align}
+ |S_LX|&=|X|,\label{eq:preserve}\\
+ |S_LX\setminus S_LY|&\le |X\setminus Y|,
+ \qquad N(S_LX,S_LY)\le N(X,Y).\label{eq:contract}
+\end{align}
+For every $r>0$,
+\begin{equation}\label{eq:parallel}
+ (S_LX)+r\subseteq S_L(X+r),\qquad
+ S_L(X-r)\subseteq (S_LX)-r.
+\end{equation}
+The first inclusion is asserted only when $X+r\in\mathcal M$;
+the second is always defined for $X\in\mathcal M$.
+Furthermore $S_LX\subset B[R]$ whenever $X\subset B[R]$, and $S_LB[R]$ coincides with $B[R]$ in measure.
+The interior, closure, expansions, and erosions of $S_LX$ are invariant
+under each orthogonal transformation in $\Sigma_L$. The topological
+boundary is therefore invariant too; what need not be invariant is the
+\emph{selected part} $S_LX\cap\partial(S_LX)$ of that boundary.
+In particular, for $s\in\Sigma_L$,
+\[
+ N(S_LX,sS_LX)=H(S_LX,sS_LX)=H^c(S_LX,sS_LX)=0.
+\]
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{p:section}]
+First consider $0<d\le n$; $d=0$ is the identity case.
+By the completed Fubini theorem the sections $X_c$ and $Y_c$ are
+measurable for almost every $c$, and their sectional volumes are
+measurable functions almost everywhere. Because $X,Y$ have finite
+ambient volume, we also exclude the null family of transverse
+parameters where either sectional volume is infinite before applying
+the finite-volume ball formula below. For $d<n$ the exceptional
+transverse parameters form a null set;
+their full cylinders have zero $n$-dimensional measure. If $d=n$, the unique sections are $X$ and $Y$ themselves,
+which are measurable. For the almost-everywhere measurable fibers,
+the section-radius function is measurable, so the union of the open
+centered sections is measurable. The union of their sectional spheres
+is also measurable and has $n$-dimensional measure zero by Fubini.
+Every arbitrary boundary selection is a subset of that null set and
+is therefore measurable by completion. The exceptional fibers may be
+filled arbitrarily without affecting measurability or volume.
+Almost everywhere, the output fiber agrees up to sectional measure zero
+with a centered ball of the same volume as its input. For two such balls,
+\[
+ |(S_LX)_c\setminus(S_LY)_c|_d
+ =\max\{|X_c|_d-|Y_c|_d,0\}
+ \le |X_c\setminus Y_c|_d.
+\]
+Fubini gives \eqref{eq:preserve}--\eqref{eq:contract}.
+If $X\subset B[R]$, each fiber is contained in the corresponding
+section of $B[R]$. The centered ball with its sectional volume has
+radius at most that of this comparison ball, proving the bound.
+Applying \eqref{eq:preserve} with $X=B[R]$ then gives
+$|B[R]\setminus S_LB[R]|=0$; this will be used for tail estimates.
+
+To prove \eqref{eq:parallel}, fix $s>0$ and a nonempty
+$d$-dimensional fiber $E$ with outer volume $\omega_d\rho^d$.
+For measurable $E$, Brunn--Minkowski \cite{Schneider} gives
+\begin{equation}\label{eq:bm-detail}
+ |E+B_L(s)|_d\ge\omega_d(\rho+s)^d.
+\end{equation}
+For an arbitrary, possibly nonmeasurable fiber, take $0<\delta<s$.
+The open set $E+B_L(\delta)$ has measure at least $|E|_d^*$,
+and Brunn--Minkowski applied to it and $B_L(s-\delta)$ gives
+\[
+ |E+B_L(s)|_d^{1/d}\ge
+ |E+B_L(\delta)|_d^{1/d}
+ +\omega_d^{1/d}(s-\delta)
+ \ge \omega_d^{1/d}(\rho+s-\delta).
+\]
+Let $\delta\downarrow0$. If $E$ is nonempty and $\rho=0$, the
+result still gives the volume of one radius-$s$ ball. If
+$\rho=+\infty$, every enlargement has infinite measure. For
+$d=0$ the symmetrization is the identity, as defined above.
+
+Let $p\in S_LX+r$. Choose $q\in S_LX$ with $|p-q|<r$ and write
+$p-q=u+v$ with $u\in L$, $v\in L^\perp$. Set
+$s=(r^2-|v|^2)^{1/2}>|u|$. If $q$ lies in a centered fiber of radius
+$\rho$, then the $L$-fiber of $X+r$ above the transverse coordinate
+of $p$ contains $E+B_L(s)$, where $E$ is the original fiber above
+$q$. Formula \eqref{eq:bm-detail} gives a symmetrized fiber containing
+an open centered ball of radius at least $\rho+s$. The radial
+coordinate of $p$ is smaller than $\rho+s$, proving
+$S_LX+r\subseteq S_L(X+r)$.
+
+For the erosion, let $p\in S_L(X-r)$ and consider a displacement
+$u+v$ of norm less than $r$, with $u\in L$, $v\in L^\perp$.
+Every open radius-$r$ ball centered in $X-r$ lies in $X$.
+Writing $c$ for the transverse coordinate of $p$, and
+$s=(r^2-|v|^2)^{1/2}>|u|$, this gives the fiberwise inclusion
+\[
+ (X-r)_c+B_L(s)\subseteq X_{c+v}.
+\]
+Thus the relevant section of $X$ contains the $s$-enlargement
+of the corresponding section of $X-r$.
+By \eqref{eq:bm-detail} the symmetrized section of $X$ contains
+$p+u+v$. Therefore $B(p,r)\subset S_LX$, giving
+$S_L(X-r)\subseteq S_LX-r$.
+
+Finally, let $A=S_LX$ and $s\in\Sigma_L$. We describe two
+\emph{ambient} radial cores, without assuming that $A$ itself is
+invariant. Let $U$ be the union, over all transverse parameters,
+of the open centered balls in positive finite-radius output fibers,
+together with all infinite-radius fibers. Let $Z$ consist of the
+centers actually retained in zero-radius output fibers. Then
+\[
+ A=U\cup Z\cup E,\qquad E\subset\overline U,
+\]
+where $E$ is the set of selected sphere points in positive-radius
+fibers. Both $U$ and $Z$ are fixed by $s$, and each point of $E$
+is in the ambient closure of the open ball in its own fiber.
+Consequently $\overline A=\overline{U\cup Z}$ is invariant.
+
+For the complement let $V$ contain, fiberwise, all points strictly
+outside the closed centered ball of positive finite radius; for a
+zero-radius fiber take its complement of the center if that center
+belongs to $A$, and otherwise the entire fiber. Include the whole
+fiber when the output is empty and none when it is all of $L$.
+This $V$ is invariant, and
+\[
+ A^c=V\cup E',\qquad E'\subset\overline V,
+\]
+where $E'$ consists of those positive-radius sphere points omitted
+from $A$. Thus $\overline{A^c}=\overline V$ is invariant,
+so $\operatorname{int}A=(\overline{A^c})^c$ is invariant too.
+For every set $A$ and $r>0$,
+\[
+ A+r=(\overline A)+r,\qquad
+ A-r=\bigl((\overline{A^c})+r\bigr)^c.
+\]
+Thus both offsets depend only on the two invariant ambient closures,
+giving the remaining invariances.
+Finally, $A$ and $sA$ differ only on sectional spheres, whose
+ambient union is null by completed Fubini; zero-radius centers are
+fixed by $s$. This proves the three zero-pseudometric identities.
+\end{proof}
+
+
+% Draft 7 group-assumption audit (20 November 2026):
+% Proposition 4: no metrizability/separability assumption on G or K;
+% the argument uses the norm-compact group orbit in C(K).
+% Proposition 5: replace metrizability of G and K by separability of C(K)
+% in its supremum norm. Its countable diagonal argument uses only this
+% separability, and no separability or metrizability of G.
+% The fiberwise extension works for any compact F, not necessarily
+% metrizable, since y -> f_y is norm-continuous with compact image.
+% Limitation: for compact Hausdorff K, C(K) separable iff K metrizable;
+% the present proof does not cover nonseparable C(K).
+% The original manuscript's P3 assumed separable G and C(K).
+\section{Compact-group alignment}
+In the next section, a bounded set is encoded by a continuous function
+of a direction and threshold. Section symmetrization is controlled by
+averaging such functions over subgroups of $O(n)$. We first construct
+a single group alignment which works for every input and every tail.
+The first proposition is purely topological. The second uses only
+separability of $C(K)$ for a countable diagonal argument.
+
+Let $G$ be a compact topological group acting continuously on a compact
+topological space $K$. Here $C(K)$ denotes the real-valued continuous
+functions on $K$. No metrizability is assumed. If $G$ is not Hausdorff,
+its action on the Hausdorff normed space $C(K)$ factors through the
+compact Hausdorff group $G/\overline{\{e\}}$; Haar integrations below
+are taken on this quotient. For $f\in C(K)$ write
+$(gf)(x)=f(g^{-1}x)$, and equip $C(K)$ with the supremum norm
+$\|f\|_\infty=\max_{x\in K}|f(x)|$.
+The induced $G$-action on $C(K)$ is continuous and isometric. Define
+\[
+ d^G(f,h)=\min_{g\in G}\|f-gh\|_\infty.
+\]
+For $f\in C(K)$ put $\mathcal C(f)=\overline{\operatorname{conv}(Gf)}$,
+where closure is taken in the uniform norm.
+
+\begin{proposition}[Orbit-convex convergence]\label{p:p1}
+A sequence $(f_i)_{i\ge0}$ in $C(K)$, where
+$f_{i+1}\in\overline{\operatorname{conv}(Gf_i)}$ for every $i\ge0$,
+is convergent with respect to $d^G$.
+\end{proposition}
+
+For the next proposition, assume additionally that $C(K)$ is separable
+in the supremum norm. If $\lambda$ is a Borel probability on $G$,
+let $P_\lambda f=\int_G gf\,d\lambda(g)$. For a closed subgroup $J$,
+$P_J$ denotes the Haar average. These operators are positive linear
+contractions, preserve constants, and take $f$ into $\mathcal C(f)$.
+Their extensions to $C(K\times F)$, with $G$ acting trivially on $F$,
+use the \emph{same averaging measure on all fibers}. The integrals are
+norm-valued: the continuous orbit map into $C(K)$ has compact metrizable
+image, so bounded Borel averaging admits uniformly accurate finite-valued
+approximations and lies in the closed convex hull of the orbit.
+
+\begin{proposition}[Simultaneous alignment of group averages]\label{p:align}
+For any sequence $(P_i)_{i\ge1}$ of group averages $P_{\lambda_i}$
+there exists a sequence $g_i\in G$ such that, for every $m\ge1$ and
+$f\in C(K)$,
+\[
+ g_iP_iP_{i-1}\cdots P_m f\quad(i\ge m)
+\]
+converges uniformly on $K$. For any compact topological space $F$ the \emph{same}
+$g_i$ aligns the fiberwise extensions on $C(K\times F)$.
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{p:p1}]
+Put $E=\mathcal C(f_0)$. The orbit $Gf_0$ is norm-compact: the map
+$g\mapsto gf_0$ into $C(K)$ is norm-continuous by compactness of $K$.
+The closed convex hull of a compact subset of a Banach space is compact
+(for instance, approximate the orbit by a finite net and its convex hull
+by a finite-dimensional compact polytope). Thus $E$ is norm-compact and
+$G$-invariant. Every $f_i$ lies in $E$, and
+$f_j\in\mathcal C(f_i)$ whenever $j\ge i$.
+
+Fix $\varepsilon>0$. If
+$D_\varepsilon=\{(u,v)\in E^2:\|u-v\|_\infty\ge\varepsilon\}$ is empty,
+there is nothing to prove at this scale. Otherwise, $D_\varepsilon$ is
+compact. The open sets
+\[
+ \bigl\{(u,v)\in E^2:|u(x)-v(x)|>\varepsilon/2\bigr\},
+ \qquad x\in K,
+\]
+cover $D_\varepsilon$, so finitely many points $x_1,\ldots,x_m\in K$
+suffice. Let $\mu$ be normalized Haar measure on $G$ and define
+\[
+ Q(h)=\frac1m\sum_{k=1}^m\int_G h(gx_k)^2\,d\mu(g),
+ \qquad h\in C(K).
+\]
+This continuous nonnegative quadratic form is invariant under $G$.
+For $(u,v)\in D_\varepsilon$, at least one $u-v$ is nonzero at an
+$x_k$; by continuity in $g$ and positivity of Haar measure on
+nonempty open sets, $Q(u-v)>0$. Compactness therefore gives
+\[
+ c_\varepsilon=\min_{(u,v)\in D_\varepsilon}Q(u-v)>0.
+\]
+
+If $h=\sum_{t=1}^s\alpha_t g_tf$ is a convex combination of points
+of $Gf$, the quadratic variance identity and invariance yield
+\[
+ Q(f)-Q(h)=\sum_{t=1}^s\alpha_t Q(g_tf-h)
+ \ge \min_{g\in G}Q(gf-h).
+\]
+Continuity extends this inequality to $h\in\mathcal C(f)$.
+If also $f,h\in E$ and $d^G(f,h)\ge\varepsilon$, then
+$\|gf-h\|_\infty\ge\varepsilon$ for every $g\in G$. Since
+$gf,h\in E$, the preceding estimates imply
+\[
+ Q(f)-Q(h)\ge c_\varepsilon.
+\]
+In particular, $(Q(f_i))$ is decreasing and bounded below.
+It converges, so for all sufficiently large $j\ge i$ its drop
+$Q(f_i)-Q(f_j)$ is smaller than $c_\varepsilon$. Consequently
+$d^G(f_i,f_j)<\varepsilon$ for such $i,j$. As $\varepsilon$ was arbitrary,
+$(f_i)$ is Cauchy modulo $G$. Finally, $E/G$ is compact in the orbit
+metric $d^G$, hence complete; this proves convergence modulo $G$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:align}]
+By separability choose a countable norm-dense family $(q_s)$ in $C(K)$,
+and enumerate
+the pairs $(m,q_s)$ as $a=1,2,\ldots$. Write
+$u_i^a=P_iP_{i-1}\cdots P_mq_s$ when $i\ge m$.
+Each sequence lies in the compact set $\mathcal C(q_s)$; by diagonal
+extraction there is an unrotated subsequence $i_k\to\infty$ on which
+all $u_{i_k}^a$ converge to $u^a$.
+For a fixed finite collection $a=1,\ldots,t$, all coordinates after
+the largest starting index evolve by the same group averages. More
+precisely, for a finite tuple $u=(u^1,\ldots,u^t)$,
+\[
+ (P_i u^1,\ldots,P_i u^t)
+   =\int_G(gu^1,\ldots,gu^t)\,d\lambda_i(g).
+\]
+Thus each update belongs to the closed convex hull of the
+\emph{diagonal} orbit, and the tuples form an orbit-convex progression on
+$C(K\times\{1,\ldots,t\})$. Proposition~\ref{p:p1} shows that this
+tuple is Cauchy modulo the \emph{diagonal} $G$-action. Its known
+subsequential limit is $(u^1,\ldots,u^t)$, so the orbit distance of
+the full tuple to this limit tends to zero. For every $t\ge1$, choose $N_t$ larger than all starting indices
+among the first $t$ coordinates, so that for every $i\ge N_t$ one
+group element aligns those coordinates within $1/t$. Take $N_t$
+strictly increasing, and for sufficiently large $i$ set
+$t(i)=\max\{t:N_t\le i\}$; choose $g_i$ accordingly. This gives
+$g_iu_i^a\to u^a$ for each $a$. Since $P_i$ and $g_i$ are contractions,
+density extends the convergence to every $f\in C(K)$ and every
+starting index $m$.
+
+For the extension to $C(K\times F)$, the map $y\mapsto f_y$ is
+norm-continuous: joint continuity of $f$ and compactness of $K$ make
+its variation in the fiber uniformly small on a neighborhood of any
+$y$. Thus $E_f=\{f_y:y\in F\}$ is norm-compact, regardless of
+metrizability of $F$. Given $\varepsilon>0$, choose finitely many
+fibers forming an $\varepsilon$-net of $E_f$. The corresponding aligned
+tail functions converge, hence are uniformly Cauchy; contractivity
+bounds the difference for any other fiber by the maximum over this
+net plus $2\varepsilon$. Thus the lifted functions converge uniformly
+on $K\times F$.
+No lifting assertion for arbitrary nonlinear mixers is needed.
+\end{proof}
+
+\section{The call transform}
+For bounded nonconvex inputs, support functions determine only the
+closed convex hull and thus cannot distinguish the sets under
+consideration. The call transform below does distinguish bounded
+measurable sets up to null sets. Its essential properties are
+comparison under section symmetrization and uniqueness.
+
+For a bounded measurable $X\subset B[R]$ define the \emph{call transform}
+\[
+ \Phi_X(v,h)=\int_X(\langle v,x\rangle-h)_+\,dx,
+ \qquad (v,h)\in D_R=\mathbb S^{n-1}\times[-R,R],
+\]
+where $a_+=\max(a,0)$. The group $O(n)$ acts on $D_R$ in the first
+coordinate. Denote by $P_L$ the Haar average over $\Sigma_L$ on $C(D_R)$.
+
+\begin{lemma}[Observable comparison and uniqueness]\label{l:observable}
+For $X,Y\in\mathcal M$ contained in $B[R]$, the functions $\Phi_X$
+and $\Phi_Y$ are bounded and uniformly Lipschitz on $D_R$, with
+bounds depending only on $R,n$. They satisfy
+$\Phi_{gX}=g\Phi_X$, and
+\begin{equation}\label{eq:observable}
+ \Phi_{S_LX}\le P_L\Phi_X,
+ \qquad \|\Phi_X-\Phi_Y\|_\infty\le 2R\,N(X,Y).
+\end{equation}
+If $\Phi_X=\Phi_Y$ on $D_R$, then $N(X,Y)=0$.
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{l:observable}]
+For a bounded $X\subset B[R]$ the integrand defining $\Phi_X$ is
+between $0$ and $2R$ on $D_R$. Its Lipschitz dependence on $(v,h)$
+has a bound uniform in $x\in B[R]$. Integration gives the uniform
+bounds and the estimate in \eqref{eq:observable}. Orthogonal change
+of variables gives $\Phi_{gX}=g\Phi_X$. For $L=\{0\}$, both $S_L$ and
+$P_L$ are the identity, so the comparison is equality. Assume
+henceforth that $\dim L>0$.
+
+For the comparison, fix $(v,h)\in D_R$ and $c\in L^\perp$, and write
+\[
+ \phi(x)=(\langle v,x\rangle-h)_+,
+ \qquad F_c(u)=\int_{\Sigma_L}\phi(c+gu)\,dg \quad(u\in L).
+\]
+The averaged cost $F_c$ is convex and invariant under $O(L)$, hence
+radial and nondecreasing with $|u|$. For any such cost
+$F_c(u)=f(|u|)$ and measurable $E\subset L$ satisfying
+$|E|_d=|B_L(\rho)|_d<\infty$, the equal volumes of the two
+differences give
+\[
+ \begin{aligned}
+ \int_E F_c-\int_{B_L(\rho)}F_c
+ &=\int_{E\setminus B_L(\rho)}F_c
+    -\int_{B_L(\rho)\setminus E}F_c\\
+ &\ge f(\rho)\bigl(|E\setminus B_L(\rho)|_d
+       -|B_L(\rho)\setminus E|_d\bigr)=0.
+ \end{aligned}
+\]
+Crucially, Fubini and invariance of the centered ball give
+\begin{equation}\label{eq:centered-average}
+ \int_{B_L(\rho)}F_c(u)\,du
+ =\int_{\Sigma_L}\int_{B_L(\rho)}\phi(c+gu)\,du\,dg
+ =\int_{B_L(\rho)}\phi(c+u)\,du.
+\end{equation}
+For almost every $c$, the incoming fiber $E=X_c$ is measurable, and
+the selected output sphere is null. Consequently
+\[
+ \int_{(S_LX)_c}\phi(c+u)\,du
+ =\int_{B_L(\rho)}F_c(u)\,du
+ \le\int_{X_c}F_c(u)\,du.
+\]
+Integrating over $L^\perp$ and using Fubini once more identifies the
+right-hand side with $(P_L\Phi_X)(v,h)$, proving
+$\Phi_{S_LX}\le P_L\Phi_X$. Exceptional fibers lie above a null
+transverse set and do not affect these ambient integrals.
+
+For uniqueness, fix $v$. In the sense of distributions in the
+variable $h$,
+\[
+ \frac{d^2}{dh^2}\Phi_X(v,h)
+ =(x\mapsto\langle v,x\rangle)_\#(\mathbf1_X\,dx).
+\]
+The projected measure is supported on $[-R,R]$. Although
+this distributional identity is obtained on $(-R,R)$, neither endpoint
+carries an atom: the inverse image of $\{\pm R\}$ under the
+projection is a hyperplane, null for $\mathbf1_X\,dx$. Thus the
+identity determines the full projected finite measure. Equality
+of $\Phi_X$ and $\Phi_Y$ therefore means equality of the
+one-dimensional projections of
+$\mathbf1_Xdx$ and $\mathbf1_Ydx$ in every direction. By the
+Cram\'er--Wold uniqueness theorem for finite measures \cite{LyonsZumbrun},
+the measures are equal, so $N(X,Y)=0$.
+\end{proof}
+
+\section{Aligned observables and parallel offsets}
+The group principle aligns the Haar-averaged transforms, not
+automatically the transforms of the symmetrals themselves. We now
+show that the nonnegative gap between an averaged majorant and the
+actual transform tends uniformly to zero as the \emph{starting index}
+of the majorant tends to infinity, uniformly over later endpoints.
+For a fixed starting index the gap need not vanish.
+
+For the rest of the proof we first work with $O(n)$, not $SO(n)$.
+In Proposition~\ref{p:align}, take $K=\mathbb S^{n-1}$ and
+$P_i=P_{\Sigma_{L_i}}$. Obtain $g_i\in O(n)$ aligning every tail.
+The fiber-lift conclusion applies to $D_R=\mathbb S^{n-1}\times[-R,R]$ for
+every $R$; no new choice of $g_i$ is made when $R$ changes.
+
+\begin{lemma}[Convergence of the bounded-set observables]\label{l:alignmentobs}
+For every starting index $m$ and every bounded $X\in\mathcal M$,
+if $X_i=S_{L_i}\cdots S_{L_m}X$, then
+$\Phi_{g_iX_i}$ converges uniformly on $D_R$, for every $R$ large
+enough to contain all the $X_i$.
+\end{lemma}
+
+\begin{proof}
+Write $a_i=\Phi_{X_i}$ and $a_{i,k}=P_iP_{i-1}\cdots P_{k+1}a_k$
+for $i\ge k\ge m$. By \eqref{eq:observable}, positivity of the
+$P_i$, and induction,
+\begin{equation}\label{eq:order}
+ 0\le a_i\le a_{i,k},\qquad a_{i,k}\ge a_{i,\ell}
+ \quad(m\le k\le\ell\le i).
+\end{equation}
+For each fixed $k$, the common alignment gives a uniform limit
+$g_ia_{i,k}\to b_k\in C(D_R)$. The functions $b_k$ are
+nonnegative, decreasing in $k$, and uniformly Lipschitz, because
+$\|a_k\|_\infty$ and their Lipschitz constants are uniformly bounded
+and group averages preserve these bounds. Arzel\`a--Ascoli and the
+pointwise monotonicity imply uniform convergence $b_k\to b$.
+
+Let $\nu$ be the product of normalized surface measure on
+$\mathbb S^{n-1}$ and any full-support probability on $[-R,R]$;
+for $n=1$ the first factor assigns mass $1/2$ to each point of
+$\mathbb S^0$. It is invariant under $O(n)$ and every $P_i$.
+Set $M_i=\int_{D_R}a_i\,d\nu$. From
+$a_{i+1}\le P_{i+1}a_i$ and invariance of $\nu$,
+$M_i$ is decreasing to some $M_\infty$. For $i\ge k$ put
+$D_{i,k}=a_{i,k}-a_i\ge0$. Since
+$\int a_{i,k}\,d\nu=\int a_k\,d\nu=M_k$,
+\begin{equation}\label{eq:defect}
+ 0\le\int_{D_R}D_{i,k}\,d\nu
+ =M_k-M_i\le M_k-M_\infty\longrightarrow0
+ \qquad(k\to\infty),\quad i\ge k.
+\end{equation}
+The defects are nonnegative and uniformly bounded and Lipschitz,
+independently of $i\ge k$. Suppose their sup norms did not tend to
+zero uniformly as $k\to\infty$. There would be $k_\ell\to\infty$ and
+$i_\ell\ge k_\ell$ such that
+$\|D_{i_\ell,k_\ell}\|_\infty\ge\varepsilon>0$.
+By Arzel\`a--Ascoli, a subsequence converges uniformly to a
+nonnegative continuous function $D$ with $\|D\|_\infty\ge\varepsilon$.
+Full support of $\nu$ gives $\int D\,d\nu>0$, contradicting
+\eqref{eq:defect} and $M_k\downarrow M_\infty$.
+Therefore
+\[
+ \lim_{k\to\infty}\sup_{i\ge k}\|a_{i,k}-a_i\|_\infty=0.
+\]
+Since $g_ia_{i,k}\to b_k$ for each fixed $k$, a three-term triangle
+inequality yields $g_ia_i\to b$ uniformly.
+\end{proof}
+
+The next step is needed because the call transform sees bounded sets,
+whereas the desired geometric limits concern the original inputs.
+For bounded inputs we control fixed-radius expansions; for every
+finite-volume input, erosions remain uniformly bounded, even if the
+original set is unbounded.
+
+\begin{lemma}[Convergence of offset observables]\label{l:offsetobs}
+Fix $m\ge1$ and $X\in\mathcal M$. For $i\ge m$ write
+\[
+ X_i=S_{L_i}\cdots S_{L_m}X.
+\]
+If $X$ is bounded, then for every $r>0$ the observables
+$\Phi_{g_i(X_i+r)}$ converge uniformly on a common $D_R$.
+For arbitrary $X\in\mathcal M$ and every $r>0$, all $X_i-r$
+lie in one fixed ball, and the observables
+$\Phi_{g_i(X_i-r)}$ converge uniformly on a suitable common $D_R$.
+\end{lemma}
+
+\begin{proof}
+Put $Y_i^+=X_i+r$ or $Y_i^-=X_i-r$ and fix a choice of sign.
+The one-step parallel-set inclusions, and their opposite volume
+monotonicities, are
+\[
+ \begin{aligned}
+ Y_{i+1}^+&\subseteq S_{L_{i+1}}Y_i^+,
+ &v_{i+1}^+&\le v_i^+ \quad(X\text{ bounded}),\\
+ S_{L_{i+1}}Y_i^-&\subseteq Y_{i+1}^-,
+ &v_{i+1}^-&\ge v_i^-,\quad v_i^-\le|X|.
+ \end{aligned}
+\]
+Here $v_i^\pm=|Y_i^\pm|$, and the claims follow from
+\eqref{eq:parallel} and preservation of volume.
+For $j\ge i$ let
+$Z_{j,i}=S_{L_j}\cdots S_{L_{i+1}}Y_i^\pm$.
+Then
+\begin{equation}\label{eq:taildiff}
+ N(Y_j^\pm,Z_{j,i})=|v_j^\pm-v_i^\pm|
+ \le\sup_{k\ge i}|v_k^\pm-v_i^\pm|\longrightarrow0
+ \quad(i\to\infty),
+\end{equation}
+where the inclusion behind the equality is understood modulo null
+sets. If $A\subset B$ up to a null set, then \eqref{eq:contract}
+implies $S_LA\subset S_LB$ up to a null set. Applying this
+observation inductively to the displayed one-step inclusions gives
+\[
+ Y_j^+\subseteq Z_{j,i}\quad\text{a.e.},\qquad
+ Z_{j,i}\subseteq Y_j^-\quad\text{a.e.}.
+\]
+Since $|Z_{j,i}|=|Y_i^\pm|$, the symmetric difference equals the
+absolute volume difference in \eqref{eq:taildiff}.
+No literal monotonicity of arbitrary symmetrals is assumed.
+
+For negative offsets we must show a uniform bound. Choose $R_0$ with
+$|X\setminus B[R_0]|<\omega_nr^n$. Iterating \eqref{eq:contract}
+against the centered ball $B[R_0]$ yields
+\[
+ |X_i\setminus B[R_0]|\le|X\setminus B[R_0]|<\omega_nr^n.
+\]
+If a point of $X_i-r$ lay outside $B[R_0+r]$, its entire open
+radius-$r$ ball would be contained in $X_i\setminus B[R_0]$,
+contradicting this estimate. Hence $Y_i^-\subset B[R_0+r]$.
+Positive offsets of a bounded input are also uniformly bounded.
+The sets $Z_{j,i}$ obey the same uniform bounds because centered
+symmetrization preserves containment in a centered ball.
+
+For each fixed $i$, Lemma~\ref{l:alignmentobs} applied to the bounded
+input $Y_i^\pm$ and the tail starting at $i+1$ shows that
+$\Phi_{g_jZ_{j,i}}$ converges uniformly as $j\to\infty$.
+The transform bound in \eqref{eq:observable} and \eqref{eq:taildiff}
+show that $\Phi_{g_jY_j^\pm}$ differs from this convergent sequence,
+for every $j\ge i$, by at most
+$2R\sup_{k\ge i}|v_k^\pm-v_i^\pm|$.
+Given an error tolerance, choose $i$ large and then $j,k$ large.
+This proves that $\Phi_{g_jY_j^\pm}$ is uniformly Cauchy.
+\end{proof}
+
+\section{Geometric limits and the main theorem}
+We now turn the limits of bounded-set transforms into geometric limits.
+The transforms do not directly metrize Hausdorff convergence.
+At a fixed positive radius, geometric fatness supplies compactness;
+call-transform uniqueness then rules out competing subsequential
+limits. Only after this step can we decrease the offset radius to zero.
+For bounded inputs we use expansions; for arbitrary finite-volume
+inputs we instead use complements of erosions.
+
+\begin{lemma}[Compactness of parallel sets]\label{l:fat}
+Fix $R,r>0$. The class of $r$-fat subsets of $B[R]$ and the class of
+$r$-fat subsets of $\mathbb R^n$ whose complements lie in $B[R]$ are
+sequentially compact in the Hausdorff pseudometric. In either
+fixed-extent class, $N$-Cauchy and $H$-Cauchy sequences coincide;
+every such sequence has an $r$-fat representative of its limit in
+both pseudometrics. The two limits are understood modulo null sets
+for $N$ and modulo closure for $H$, not necessarily as identical
+point sets. The two metrics are uniformly compatible in one direction: for any
+$\varepsilon>0$ there is $\delta>0$, depending on $n,r,\varepsilon$,
+such that $N(A,B)<\delta$ implies $H(A,B)<\varepsilon$ for $r$-fat
+$A,B$, even without bounds on their extent. The corresponding conclusions
+for bounded erosions hold with $H^c$ and $N$ on taking complements.
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{l:fat}]
+For an $r$-fat set $A$ put $C=A-r$. This is closed, since
+$A-r=(A^c+r)^c$, and $A=C+r$. If $A\subset B[R]$ is nonempty, its center set $C$ is
+nonempty, and every $c\in C$ satisfies $|c|+r\le R$.
+Thus $R\ge r$ and $C\subset B[R-r]$. When $R<r$,
+only the empty set occurs in this class. The empty member is isolated
+from nonempty sets in the extended Hausdorff metric and can be
+handled separately. The hyperspace of nonempty compact subsets of
+a fixed compact ball is compact in the Hausdorff metric (Blaschke
+selection). The map $C\mapsto C+r$ is Hausdorff-nonexpansive,
+so this gives subsequential compactness of the first class.
+
+If instead $A^c\subset B[R]$, then $C=A-r$ contains every
+point of norm at least $R+r$. Its truncation
+$C\cap B[R+2r]$ is a nonempty compact subset of the fixed ball
+$B[R+2r]$, containing the annulus $R+r\le |x|\le R+2r$.
+Extract a Hausdorff limit $C_0$ of these truncations, and put
+$C_\infty=C_0\cup\{x:|x|\ge R+2r\}$. Because the annulus is
+present in every truncation, $C_\infty$ is closed and the
+\emph{global} Hausdorff distance between the original center sets
+and $C_\infty$ tends to zero: the exterior beyond $R+2r$ is
+identical, not merely locally close. The corresponding limiting neighborhood is
+$A_\infty=C_\infty+r$, which remains $r$-fat. Indeed,
+$C_\infty$ contains the exterior $\{|x|\ge R+r\}$, so for
+$|x|>R$,
+\[
+ \operatorname{dist}(x,C_\infty)
+ \le\max\{0,R+r-|x|\}<r.
+\]
+Thus $A_\infty^c\subset B[R]$. Since $C_i\to C_\infty$ globally,
+the Hausdorff-nonexpansiveness of the parallel-set operation gives
+$H(A_i,A_\infty)\to0$, not merely local convergence.
+
+We show that Hausdorff convergence of fixed-radius neighborhoods
+implies convergence in $N$. For every nonempty closed $C$ and $r>0$ the level set
+$\{x:\operatorname{dist}(x,C)=r\}$ is Lebesgue-null. Indeed, the
+distance function is Lipschitz and differentiable almost everywhere.
+At a differentiability point $x\notin C$, a nearest point
+$c\in C$ exists; the distance decreases at unit speed along the
+segment from $x$ to $c$, and the Lipschitz bound forces
+$|\nabla\operatorname{dist}(x,C)|=1$. On the other hand, at almost
+every density point of a positive-measure level set where a Lipschitz
+function is differentiable, its gradient must vanish. Thus every
+positive-distance level set is null. Moreover, global Hausdorff
+convergence gives
+\[
+ \sup_{x\in\mathbb R^n}
+ |\operatorname{dist}(x,C_i)-\operatorname{dist}(x,C)|
+ \le H(C_i,C)\longrightarrow0.
+\]
+Away from the null distance level $r$, membership in $C_i+r$
+eventually agrees with membership in $C+r$; hence
+$\mathbf1_{C_i+r}\to\mathbf1_{C+r}$ almost everywhere.
+Dominated convergence applies on the common bounded region in the
+first class, and on the common bounded region where the complements
+differ in the second. For an $H$-convergent sequence whose center sets have not been
+selected in advance, apply compactness to each subsequence of center
+sets. Two resulting open $r$-fat neighborhoods $U,V$ with the same
+$H$-limit satisfy $\overline U=\overline V$ but need not be equal.
+Nevertheless, because both are open,
+\[
+ U\mathbin\triangle V\subseteq\partial U\cup\partial V.
+\]
+More explicitly, the boundaries lie in positive distance levels
+of their respective closed center sets:
+\[
+ \partial U\subseteq\{x:\operatorname{dist}(x,C_U)=r\},\qquad
+ \partial V\subseteq\{x:\operatorname{dist}(x,C_V)=r\}.
+\]
+These levels are null by the preceding argument, so
+$N(U,V)=0$. Thus all extracted subsequences have the same
+$N$-limit, proving $H\Rightarrow N$ within either fixed-extent class;
+the reverse follows from the quantitative bound below and compactness.
+
+For the converse, suppose $A,B$ are $r$-fat and
+$H(A,B)\ge\varepsilon$. Since then $H(A,B)>\varepsilon/2$,
+after interchanging the sets if necessary, there is an $x\in A$
+with $\operatorname{dist}(x,B)>\varepsilon/2$. Choose a radius-$r$
+ball $B(c,r)\subset A$ containing $x$. Put
+$\eta=\min(r/4,\varepsilon/32)$ and
+$z=x+(\eta/r)(c-x)$. Then $|z-x|\le\eta$ and
+$|z-c|<r-\eta$, whereas
+$\operatorname{dist}(z,B)>\varepsilon/2-\eta>\eta$.
+Consequently,
+\[
+ B(z,\eta)\subset A\setminus B.
+\]
+Hence $N(A,B)\ge\omega_n\eta^n$. In particular, choosing
+$\delta<\omega_n\eta^n$ guarantees
+$N(A,B)<\delta\Rightarrow H(A,B)<\varepsilon$, with no extent
+bound. The converse, $H\Rightarrow N$, was proved above for each
+fixed bounded or co-bounded class, where the extent bound is used;
+no extent-independent converse modulus is asserted.
+Taking complements proves the last assertion. For related parallel-body
+convergence results see \cite[Lemma~3.1]{BBGV}.
+\end{proof}
+
+\begin{lemma}[Geometric limits]\label{l:geolimits}
+Fix $m\ge1$ and $X\in\mathcal M$, and put
+$X_i=S_{L_i}\cdots S_{L_m}X$ for $i\ge m$.
+For bounded $X$, the aligned iterates $g_iX_i$ converge in $H$
+to some compact set $C$; for every $X\in\mathcal M$, they converge
+in $H^c$ to some open set $O$. If $X$ is compact, they converge
+in $N$ to that same compact $C$.
+\end{lemma}
+
+\begin{proof}
+The empty input is immediate; for a nonempty input whose symmetrals
+become empty at some stage, the subsequent sequence is constant and
+the assertions are immediate. Otherwise, for fixed $r>0$ the aligned
+expanded sets $g_i(X_i+r)$, when defined,
+are uniformly bounded and $r$-fat. The aligned complements
+$\bigl(g_i(X_i-r)\bigr)^c=g_i(X_i^c+r)$ are $r$-fat and have
+complements in a fixed ball by Lemma~\ref{l:offsetobs}.
+Lemma~\ref{l:fat} gives subsequential compactness in $H$ and $N$
+for the expanded sets, and in $H^c$ and $N$ for the eroded sets.
+Fix $r>0$. Every subsequence of the aligned positive-offset sequence
+(for bounded $X$) has a further subsequence converging in both $H$
+and $N$ to an $r$-fat limit. Similarly, every negative-offset sequence
+has a further subsequence converging in $H^c$ and $N$; its complement
+is an $r$-fat limit. By Lemma~\ref{l:offsetobs}, all these
+subsequences have the same uniform call-transform limit. Uniqueness
+in Lemma~\ref{l:observable} forces any two possible limits to have
+$N$ distance zero. The uniform $N\Rightarrow H$ implication for
+$r$-fat sets (and, by complement, $N\Rightarrow H^c$ for erosions)
+then forces their geometric pseudodistance to vanish. If the full
+fixed-radius sequence were not convergent, one could extract a
+subsequence staying a fixed positive distance from its unique limit,
+contradicting subsequential compactness. Thus the entire fixed-radius
+sequence converges in the indicated two pseudometrics.
+
+Here is a direct way to pass to radius zero, without constructing a
+family of compatible offset limits. For arbitrary nonempty sets $A,B$,
+\begin{equation}\label{eq:zero}
+ H(A,B)\le 2r+H(A+r,B+r).
+\end{equation}
+Indeed $H(A,A+r)\le r$ and similarly for $B$.
+For bounded $X$ we apply the estimate to the aligned sets
+$g_iX_i$ themselves: their $r$-expansions are $H$-Cauchy for
+all fixed $r>0$. First choose $r$ small in \eqref{eq:zero}, then
+make $i,j$ large. Thus $g_iX_i$ is $H$-Cauchy. The Hausdorff
+hyperspace of nonempty compact subsets of a fixed compact ball is
+complete; taking closures yields a compact limit $C$.
+
+Applying \eqref{eq:zero} to $A=(g_iX_i)^c$ and
+$B=(g_jX_j)^c$ gives
+\[
+ H^c(g_iX_i,g_jX_j)\le
+ 2r+H^c(g_i(X_i-r),g_j(X_j-r)).
+\]
+Thus the complements are Cauchy in their global Hausdorff metric.
+For clarity, this completeness assertion also holds for unbounded
+closed sets: a Hausdorff-Cauchy sequence of nonempty closed sets has
+uniformly Cauchy distance functions $x\mapsto\operatorname{dist}(x,A_i)$.
+Their uniform limit $d$ is again a distance function, namely the
+distance to $F=\{d=0\}$. To see this, nearest points of the closed
+sets $A_i=\overline{(g_iX_i)^c}$ to a fixed $x$ stay bounded, and a
+convergent subsequence supplies a point of $F$ at distance $d(x)$;
+the reverse inequality follows from the $1$-Lipschitz property and
+$d|_F=0$. Moreover, putting
+$e_i=\sup_x|\operatorname{dist}(x,A_i)-d_F(x)|\to0$, for
+$x\in A_i$ one has $\operatorname{dist}(x,F)\le e_i$, while for
+$x\in F$ one has $\operatorname{dist}(x,A_i)\le e_i$.
+Therefore both directed Hausdorff distances are at most $e_i$;
+$H(A_i,F)\to0$ globally. Put $O=F^c$.
+This is precisely $H^c(g_iX_i,O)\to0$.
+
+Finally suppose the initial $X$ is compact. Here the positive
+parallel volumes approach the original volume as $r\downarrow0$;
+this additional fact converts shape convergence to convergence in
+symmetric-difference measure. The $H$ limit $C$ is compact.
+For every fixed $r>0$, global Hausdorff convergence of $g_iX_i$
+to $C$ implies uniform convergence of their distance functions;
+the positive distance level $r$ of $C$ is null. Therefore dominated
+convergence of indicator functions on a common bounding ball (the
+fixed-radius continuity argument of Lemma~\ref{l:fat}) gives
+\[
+ N(g_iX_i+r,C+r)\longrightarrow0.
+\]
+By \eqref{eq:parallel} and volume preservation,
+\[
+ 0\le|X_i+r|-|X_i|\le|X+r|-|X|.
+\]
+The right side tends to zero with $r\downarrow0$ since $X$ is
+compact. Also $|C+r|-|C|\to0$. The triangle inequality gives the explicit
+comparison
+\[
+ N(g_iX_i,C)\le (|X_i+r|-|X_i|)
+   +N(g_i(X_i+r),C+r)+(|C+r|-|C|).
+\]
+Therefore
+\[
+ \limsup_{i\to\infty}N(g_iX_i,C)
+ \le |X+r|-|X|+|C+r|-|C|.
+\]
+Letting $r\downarrow0$ proves the claimed $N$ convergence.
+\end{proof}
+
+The three pseudometrics forget different information: $N$ forgets
+null sets, $H$ forgets closure-preserving changes, and $H^c$ forgets
+interior-preserving changes. The next lemma chooses one set representing
+all the limits rather than merely three unrelated equivalence classes.
+
+\begin{lemma}[Compatibility of limit representatives]\label{l:representative}
+Suppose $Z\in\mathcal M$, $O$ is open, and $|O\setminus Z|=0$.
+Then some measurable $T$ satisfies $N(T,Z)=0$ and
+$\operatorname{int}T=O$.
+If additionally $C$ is closed and bounded, $O\subset C$, and
+$|Z\setminus C|=0$, $T$ can be chosen with
+$\operatorname{cl}T=C$ as well.
+\end{lemma}
+
+\begin{proof}
+For the first assertion choose a countable dense subset $D$ of
+$O^c$ and set $T=(Z\cup O)\setminus D$. Then $N(T,Z)=0$ and its
+interior is exactly $O$.
+
+For the second assertion let $E$ be a countable subset of
+$\operatorname{int}C\setminus O$ dense in that relative subspace,
+$P$ a countable subset of $\operatorname{int}C\setminus E$ dense in
+$\operatorname{int}C$, and $D$ a countable dense subset of
+$\partial C$. Such sets exist by second countability and the fact that every
+nonempty Euclidean open ball is uncountable, so deleting a countable
+subset leaves dense points in each such ball. Put
+\[
+ T=\bigl((Z\cap C)\cup O\cup P\cup D\bigr)\setminus E.
+\]
+All changes have measure zero. The sets $P\cup D$ are dense in $C$,
+so $\operatorname{cl}T=C$. Every nonempty open region of
+$\operatorname{int}C$ that meets $C\setminus O$ also meets $E$;
+therefore no point outside $O$ belongs to $\operatorname{int}T$.
+Conversely $O\subset T$, so $\operatorname{int}T=O$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+We first use the common sequence $g_i\in O(n)$ constructed above.
+Fix a starting index $m$ and an $X\in\mathcal M$, and put
+$X_i=S_{L_i}\cdots S_{L_m}X$. By the contraction estimate,
+$N(g_iX_i,g_iK_i)\le N(X,K)$ for any compact $K\subset X$,
+where $K_i=S_{L_i}\cdots S_{L_m}K$. By Lemma~\ref{l:geolimits},
+$g_iK_i$ converges in $N$. Therefore
+\[
+ \limsup_{i,j\to\infty}N(g_iX_i,g_jX_j)
+ \le2N(X,K).
+\]
+Inner regularity of finite Lebesgue measure gives compact
+$K\subset X$ with $N(X,K)$ arbitrarily small. Thus the aligned
+iterates are $N$-Cauchy. Completeness of the finite-measure Lebesgue
+measure algebra provides a measurable $Z\in\mathcal M$ such that
+\begin{equation}\label{eq:Nlimit}
+ N(g_iX_i,Z)\longrightarrow0.
+\end{equation}
+
+Let $O$ be the $H^c$ limit of the aligned iterates from
+Lemma~\ref{l:geolimits}. For fixed $r>0$, once
+$H((g_iX_i)^c,O^c)<r$, the complement $(g_iX_i)^c$ lies
+in $O^c+r$ and so cannot meet $O-r$. Thus sufficiently late
+iterates contain $O-r$; in view of \eqref{eq:Nlimit},
+$|(O-r)\setminus Z|=0$. Since $O$ is open,
+$O=\bigcup_{k\ge1}(O-1/k)$, and countable subadditivity gives
+$|O\setminus Z|=0$.
+If $X$ is bounded, let $C$ be the compact $H$ limit. For every
+$r>0$ all sufficiently late iterates lie in $C+r$, so
+$|Z\setminus(C+r)|=0$. Using $r=1/k$ and
+$\bigcap_{k\ge1}(C+1/k)=C$ gives $|Z\setminus C|=0$. Also $O-r\subset C+r$ for every $r>0$,
+which implies $O\subset C$. Lemma~\ref{l:representative} supplies
+$T$ such that
+\[
+ N(T,Z)=0,\quad\operatorname{int}T=O,
+ \quad \operatorname{cl}T=C.
+\]
+Therefore $g_iX_i\to T$ in $N,H^c,H$. For unbounded $X$, use the
+first part of Lemma~\ref{l:representative} to choose $T$ with
+$N(T,Z)=0$ and $\operatorname{int}T=O$, obtaining the desired
+$N,H^c$ convergence.
+
+It remains to replace $O(n)$ by $SO(n)$ \emph{simultaneously for all
+inputs and all starting indices}. Suppose that infinitely many $L_i$
+have positive dimension. For each $i$ at or after the first such index, let
+$k(i)\le i$ be the last index with $\dim L_{k(i)}>0$.
+Choose a unit vector $u_i\in L_{k(i)}$ and let $s_i$ be the
+reflection sending $u_i$ to $-u_i$ and fixing $u_i^\perp$ pointwise.
+Then $s_i\in\Sigma_{L_{k(i)}}$ and $\det s_i=-1$.
+Since all symmetrizations after $k(i)$ and up to $i$ are identities,
+$S_{L_i}\cdots S_{L_m}X$ is, for every fixed $m\le k(i)$,
+a symmetral in the direction $L_{k(i)}$. By
+Proposition~\ref{p:section}, its reflection by $s_i$ has zero
+$N,H,H^c$ distance from itself, independently of its boundary choices.
+Set
+\[
+ \widetilde g_i=
+ \begin{cases}
+ g_i,&\det g_i=1,\\
+ g_is_i,&\det g_i=-1.
+ \end{cases}
+\]
+Then $\widetilde g_i\in SO(n)$ and for every fixed $m,X$, the
+aligned outputs under $g_i$ and $\widetilde g_i$ are identical in
+all the required pseudometrics for all sufficiently large $i$.
+At the finitely many indices before the first positive-dimensional
+step (where $k(i)$ is undefined), set $\widetilde g_i=I$.
+If only finitely many $L_i$ have positive dimension, every fixed
+symmetrization tail is eventually constant; take
+$\widetilde g_i=I$ at every index. The theorem follows.
+\end{proof}
+
+\par\medskip
+\noindent\textbf{Author note.} The author obtained an essentially complete proof of this result in 2025. The present manuscript is a revised and consolidated exposition of that work.
+
+\noindent\textbf{Declaration of AI assistance.}
+OpenAI's ChatGPT assisted in consolidating, simplifying, and reviewing the
+author's original proofs, as well as preparing the manuscript. Some
+constructions from the original arguments, which avoided the axiom of choice,
+were replaced by standard mathematical results. The author retains full
+responsibility for the mathematical content.
+
+\begin{thebibliography}{9}
+\bibitem{Ulivelli2026} J. Ulivelli,
+\emph{Iterated Steiner symmetrization of convex bodies always converges in
+shape}, arXiv:2611.21167 (2026).
+\bibitem{BBGV} G. Bianchi, A. Burchard, P. Gronchi and A. Vol\v{c}i\v{c},
+\emph{Convergence in shape of Steiner symmetrizations}, Indiana Univ.
+Math. J. \textbf{61} (2012), 1695--1710;
+arXiv:1206.2041; doi:10.1512/iumj.2012.61.5087.
+\bibitem{LyonsZumbrun} R. Lyons and K. Zumbrun,
+\emph{A calculus proof of the Cram\'er--Wold theorem},
+Proc. Amer. Math. Soc. \textbf{146} (2018), 1331--1334.
+\bibitem{Schneider} R. Schneider, \emph{Convex Bodies: The
+Brunn--Minkowski Theory}, 2nd ed., Cambridge University Press, 2014.
+\end{thebibliography}
+\end{document}

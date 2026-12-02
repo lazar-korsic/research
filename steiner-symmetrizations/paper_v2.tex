@@ -1,0 +1,472 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep,topsep=3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Convergence of subspace symmetrizations]{Convergence of sequences of\\ subspace symmetrizations up to rotations}
+\author{Lazar Korsi\'c}
+\subjclass[2020]{Primary 52A40; Secondary 28A75, 46C05.}
+\keywords{Steiner symmetrization, convergence in shape, compact-group averaging,
+Brunn--Minkowski inequality, convex comparison}
+\hypersetup{pdftitle={Convergence of sequences of subspace symmetrizations up to rotations},
+            pdfauthor={Lazar Korsi\'c}}
+\begin{document}
+\begin{abstract}
+For any sequence of linear subspaces of Euclidean space, one sequence of
+proper rotations aligns every tail of the iterated subspace symmetrizations
+of every finite-volume measurable set, with unrestricted admissible sectional
+choices. The aligned iterates converge to a common measurable representative in
+symmetric-difference measure and in the Hausdorff distance of complements,
+and also in Hausdorff distance for bounded inputs. The rotations may further
+be chosen with square-summable successive increments. The proof combines
+Hilbert-space averaging and orbit geometry with the Brunn--Minkowski
+inequality, convex integral comparison and parallel-set estimates. Classical
+Steiner symmetrization is a special case.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Bianchi, Burchard, Gronchi, and Vol\v{c}i\v{c} asked in
+\cite[Open Problem~6.2]{BBGV} whether iterated Steiner symmetrizations
+of a compact set along arbitrary directions converge \emph{in shape},
+i.e., in Hausdorff distance after suitable rotations. We answer this
+in the affirmative and generalize Steiner symmetrization, which centers
+line sections without changing their lengths, to arbitrary linear
+subspaces (\emph{subspace symmetrization}).
+
+OpenAI's GPT-6.2 Sol contributed substantially to the refinement and simplification
+of the author's original proof of the qualitative convergence result
+\cite{PriorityCertificate}, to the establishment of the square-summability
+extension, and to the literature review and preparation of the manuscript.
+The author retains full responsibility for the mathematical content.
+
+All function spaces are real, and Lebesgue measurability refers to the
+completed Lebesgue sigma algebra.
+
+Fix $n\ge1$. For $E$ in a $d$-dimensional affine subspace, write $|E|_d$ and
+$|E|_d^*$ for Lebesgue measure and outer measure; write $|E|$ for ambient
+Lebesgue measure. Let $B_L(s)=\{u\in L:|u|<s\}$ for a linear subspace $L$,
+and $\omega_d=|B_{\mathbb R^d}(1)|_d$. Write $B(x,r)$ for the open ball,
+$B[R]$ for the closed centered ball of radius $R$, and $\mathcal M$ for
+the Lebesgue measurable sets of finite $n$-volume. For $r>0$ set
+\[
+ X+r=\bigcup_{x\in X}B(x,r),\qquad
+ X-r=\{x:B(x,r)\subset X\}=(X^c+r)^c.
+\]
+Put
+\[
+ N(X,Y)=|X\mathbin\triangle Y|,\quad
+ H(X,Y)=\inf\{r>0:X\subset Y+r,\ Y\subset X+r\},
+ \quad H^c(X,Y)=H(X^c,Y^c).
+\]
+Here $H$ and $H^c$ are extended pseudometrics (with
+$\inf\varnothing=+\infty$); $H(X,Y)=0$ precisely when the closures
+coincide, and $H^c(X,Y)=0$ precisely when the interiors coincide.
+
+For a linear subspace $L\le\mathbb R^n$ of dimension $d\ge1$ and
+$c\in L^\perp$, write $X_c=L\cap(X-c)$ for the translated section by
+$c+L$. An \emph{$L$-symmetrization} $S_LX$ is defined by
+\begin{itemize}
+ \item $(S_LX)_c=\varnothing$ if $X_c=\varnothing$;
+ \item $(S_LX)_c\in\{\varnothing,\{0\}\}$ if $X_c\ne\varnothing$ and $|X_c|_d^*=0$;
+ \item $B_L(\rho)\subseteq(S_LX)_c\subseteq\overline{B_L(\rho)}$
+ if $0<|X_c|_d^*=\omega_d\rho^d<\infty$;
+ \item $(S_LX)_c=L$ if $|X_c|_d^*=\infty$.
+\end{itemize}
+The choices are unrestricted at every application. For $L=\{0\}$ set
+$S_LX=X$. Proposition~\ref{p:section} gives $S_LX\in\mathcal M$ for
+$X\in\mathcal M$. Let $\Sigma_L=\{g\in O(n):gx=x\ \forall x\in L^\perp\}$.
+
+\begin{theorem}[Convergence up to proper rotations]\label{t:main}
+For every sequence of linear subspaces $(L_i)_{i\ge1}$ of $\mathbb R^n$,
+there exist $g_i\in SO(n)$, depending only on $(L_i)$, such that for
+all $j\ge1$, $X\in\mathcal M$, and admissible histories of choices,
+\[
+ g_iS_{L_i}\cdots S_{L_j}X\qquad(i\ge j)
+\]
+converges to a common measurable limit $T$ in $N,H^c$, and also in $H$
+if $X$ is bounded. In the latter case $\overline T$ is compact. The rotations
+can be chosen so that $\sum_i d_{SO(n)}(g_{i+1},g_i)^2<\infty$, where
+$d_{SO(n)}$ is the standard bi-invariant Riemannian distance.
+\end{theorem}
+
+\begin{corollary}[Compact inputs]\label{c:compact}
+For compact $X$, the iterates aligned as in
+Theorem~\ref{t:main} converge in $N,H$ to a compact set $C$ and in
+$N,H,H^c$ to a measurable set $T$ with $\overline T=C$.
+\end{corollary}
+
+By \eqref{eq:contract}, the limiting $N$-class for fixed $X,j$ is
+independent of the boundary history; the $H$- and $H^c$-limits need not be.
+
+Ulivelli \cite[Theorem~1.1 and Corollaries~4.2--4.3]{Ulivelli2026} proves
+convergence in shape for Steiner symmetrizations of convex bodies with
+common proper rotations having square-summable increments, and treats
+certain subspace symmetrizations of convex bodies and Minkowski
+symmetrizations of nonconvex compact sets. Theorem~\ref{t:main} concerns
+arbitrary finite-volume measurable sets.
+
+\section{Preliminaries}
+\begin{proposition}[Sectional estimates]\label{p:section}
+For all $X,Y\in\mathcal M$,
+\begin{align}
+ |S_LX|&=|X|,\label{eq:preserve}\\
+ |S_LX\setminus S_LY|&\le |X\setminus Y|,
+ \qquad N(S_LX,S_LY)\le N(X,Y).\label{eq:contract}
+\end{align}
+For $r>0$, $X+r\subseteq Y$ implies $(S_LX)+r\subseteq S_LY$. In particular,
+\begin{equation}\label{eq:parallel}
+ (S_LX)+r\subseteq S_L(X+r),\qquad
+ S_L(X-r)\subseteq (S_LX)-r,
+\end{equation}
+where the first inclusion assumes $X+r\in\mathcal M$.
+Moreover, $S_LX\subset B[R]$ if $X\subset B[R]$.
+\end{proposition}
+
+\begin{proof}
+The case $d=0$ is immediate. For $d>0$, completed Fubini gives a null
+set $A\subset L^\perp$ (empty if $d=n$) outside which $X_c$ is measurable
+with finite volume and $\rho(c)=(|X_c|_d/\omega_d)^{1/d}$ is measurable.
+The union of the translated open balls $c+B_L(\rho(c))$, $c\notin A$,
+is measurable. Their radius-$\rho(c)$ spheres (including the centers
+when $\rho(c)=0$) form a measurable set, null by Fubini, as is the
+cylinder $A+L$. Thus every admissible output $S_LX$ is measurable by
+completeness. Integrating the sectional volumes gives \eqref{eq:preserve};
+for almost every $c$,
+\[
+ |(S_LX)_c\setminus(S_LY)_c|_d
+ =\max\{|X_c|_d-|Y_c|_d,0\}\le |X_c\setminus Y_c|_d,
+\]
+which by integration and interchange of $X,Y$ gives \eqref{eq:contract}.
+The bound $S_LX\subset B[R]$ follows by comparing sectional radii.
+
+For nonempty $E\subset L$ with $|E|_d^*=\omega_d\rho^d$ and $s>0$,
+Brunn--Minkowski \cite[Theorem~4.1]{Gardner} applied to
+$E+B_L(\delta)$ and $B_L(s-\delta)$, $0<\delta<s$, gives
+\[
+ |E+B_L(s)|_d^{1/d}\ge |E+B_L(\delta)|_d^{1/d}
+ +\omega_d^{1/d}(s-\delta)\ge\omega_d^{1/d}(\rho+s-\delta),
+\]
+using truncation for unbounded open sets. Letting $\delta\downarrow0$ yields
+\begin{equation}\label{eq:bm-detail}
+ |E+B_L(s)|_d\ge\omega_d(\rho+s)^d,
+\end{equation}
+also for $\rho=0$ or $\rho=\infty$.
+
+Suppose $X+r\subseteq Y$ and $c+w\in(S_LX)+r$. Choose
+$c'+w'\in S_LX$ within distance $r$, with $c,c'\in L^\perp$ and
+$w,w'\in L$. For $s=\sqrt{r^2-|c-c'|^2}>|w-w'|$ we have
+$X_{c'}+B_L(s)\subseteq Y_c$. The section $X_{c'}$ is nonempty. If
+$|X_{c'}|_d^*=\omega_d\rho^d$, then $|w'|\le\rho$ and
+\eqref{eq:bm-detail} gives $|Y_c|_d^*\ge\omega_d(\rho+s)^d$.
+Since $|w|<\rho+s$, it follows that $w\in(S_LY)_c$
+(including $\rho=\infty$, when $(S_LY)_c=L$).
+Apply the implication to $X+r\subseteq X+r$ and $(X-r)+r\subseteq X$
+to obtain \eqref{eq:parallel}.
+\end{proof}
+
+Write $G=O(n)$, $K=SO(n)$ and $(gf)(x)=f(g^{-1}x)$. The action on
+$L^p(\mathbb R^n)$, $p=1,2$, is strongly continuous by density of
+$C_c(\mathbb R^n)$. Let $P_L$ be normalized Haar averaging over
+$\Sigma_L$ (a Bochner integral), and
+put $P_i=P_{L_i}$. On $L^1(\mathbb R^n)$ these are contractions and on
+$L^2(\mathbb R^n)$ they are orthogonal projections.
+
+\begin{proposition}[Square-summable alignment]\label{p:centering}
+There exist $g_i\in K$, depending only on $(L_i)$, with
+$\sum_i d_K(g_{i+1},g_i)^2<\infty$ such that
+for every $m\ge1$ and $f\in L^1(\mathbb R^n)$,
+\begin{equation}\label{eq:aligned-averages}
+ g_iP_i\cdots P_m f\quad\text{converges in }L^1.
+\end{equation}
+\end{proposition}
+Qualitative alignment by elements of $G$ follows from Csisz\'ar's centering
+theorem \cite[Theorem~3.1]{Csiszar} (see also \cite[Theorem~5.1]{HY}).
+We give a direct Hilbert-space proof, obtaining proper rotations and
+controlling their increments.
+\begin{proof}
+Choose boundedly supported $f_d$ in the unit ball of $L^2$ whose linear
+span is dense in $L^1$. In the Hilbert direct sum $\ell^2(L^2)$ set
+\[
+ x_i=(2^{-m-d}P_i\cdots P_m f_d)_{m,d\ge1},
+\]
+with empty products interpreted as identity. The diagonal $G$-action
+is continuous and isometric. Each coordinate stays in the compact
+closed convex hull of its initial orbit (finite nets of the orbit yield
+finite-dimensional compact convex hulls approximating this hull), and
+the weighted tails are uniformly small; thus $(x_i)$ is relatively compact. Passing from
+$x_{i-1}$ to $x_i$ applies orthogonal projections in the coordinates
+$m\le i$ and identity elsewhere. Hence
+\begin{equation}\label{eq:energy}
+ \sum_i\|x_i-x_{i-1}\|^2\le\|x_0\|^2.
+\end{equation}
+For related Hilbert-space energy estimates, see
+\cite[Theorem~3.2 and Lemma~3.4]{Ulivelli2026}.
+For $j\ge i$, simultaneous averaging in every coordinate gives
+$P_j\cdots P_{i+1}x_i\in\overline{\operatorname{conv}}(Gx_i)$;
+it differs from $x_j$ only in coordinates $m>i$, by $O(2^{-i})$ in norm.
+For cluster points $u,v$, choose $i_\ell\le j_\ell$ tending to infinity
+with $x_{i_\ell}\to u$ and $x_{j_\ell}\to v$. By the preceding estimate
+and contractivity of the diagonal averages,
+$v\in\overline{\operatorname{conv}}(Gu)$.
+Their norms agree by monotonicity, so
+\[
+ \|v\|^2\le\max_{g\in G}\langle v,gu\rangle\le\|v\|^2,
+\]
+which implies $v\in Gu$. Thus $\operatorname{dist}(x_i,Gv)\to0$.
+As $Gv$ is the union of at most two disjoint compact $K$-orbits,
+vanishing increments by \eqref{eq:energy} imply, after translating $v$, that
+$\operatorname{dist}(x_i,Kv)\to0$ (cf. \cite[Corollary~4.2]{Ulivelli2026}).
+This already gives qualitative alignment; we now refine the choice of
+rotations to obtain square-summability.
+
+Choose $w_i\uparrow\infty$ so slowly that
+$c_i=w_i\|x_{i+1}-x_i\|+i^{-1}\in\ell^2$. Partition $\mathbb N$ into
+successive minimal blocks $I_k=[t_k,t_{k+1})\cap\mathbb N$ with
+$\sum_{i\in I_k}c_i\ge1$. These sums are $1+o(1)$, so the variations
+$\sum_{i\in I_k}\|x_{i+1}-x_i\|\le (1+o(1))/w_{t_k}\to0$;
+Cauchy--Schwarz gives $\sum_k|I_k|^{-1}\le\sum_i c_i^2<\infty$.
+Choose $y_k\in Kv$ nearest to $x_{t_k}$. Then $\|y_{k+1}-y_k\|\to0$.
+By the compact orbit identification $Kv\simeq K/\operatorname{Stab}_K(v)$,
+choose $u_k\to e$ with $u_ky_{k+1}=y_k$. Starting with $a_1y_1=v$,
+set $a_{k+1}=a_ku_k$, so $a_ky_k=v$ and $d_K(a_{k+1},a_k)\to0$.
+Interpolate the $a_k$ by constant-speed minimizing geodesics on
+$[t_k,t_{k+1}]$, with integer samples $g_i$. The vanishing block variations
+and geodesic lengths give $g_ix_i\to v$, and
+$\sum_i d_K(g_{i+1},g_i)^2\le\operatorname{diam}(K)^2\sum_k|I_k|^{-1}<\infty$.
+Coordinate convergence holds in $L^2$, hence in $L^1$ by bounded supports.
+Density and contractivity extend \eqref{eq:aligned-averages} to every
+$f\in L^1$.
+\end{proof}
+
+Fix $R>0$. For $X\in\mathcal M$ contained in $B[R]$, let
+$I_X(\phi)=\int_X\phi(x)\,dx$ for $\phi\in C(B[R])$. Use the same Haar averages $P_L$ on $C(B[R])$.
+
+\begin{lemma}[Convex integral comparison]\label{l:convexcomparison}
+For every continuous convex $\phi$ on $B[R]$,
+\begin{equation}\label{eq:convexcost}
+ I_{S_LX}(\phi)\le I_X(P_L\phi).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The case $L=\{0\}$ is immediate. On each translated section of $B[R]$,
+the convex, $\Sigma_L$-invariant average $P_L\phi$ has the form
+$F_c(u)=(P_L\phi)(c+u)=f(|u|)$ with $f$ nondecreasing.
+For almost every $c$ with $|c|\le R$, put $E=X_c$ and
+$B=B_L(\rho)$ with $|B|_d=|E|_d$. Then
+\[
+ \int_E F_c-\int_B F_c
+ \ge f(\rho)(|E\setminus B|_d-|B\setminus E|_d)=0.
+\]
+By invariance of $B$ and the Bochner integral identity for the bounded
+linear functional of integration over $B$,
+$\int_B F_c=\int_{(S_LX)_c}\phi(c+u)\,du$.
+Integrate over $c$ to obtain \eqref{eq:convexcost}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{t:main}}
+\begin{lemma}[Almost-orbits; cf. {\cite[Proposition~9 and Remark~10]{AP}}]\label{l:perturb}
+Let $P_i$ be self-maps of a metric space $(M,d)$ and
+$g_i$ isometries such that $(g_iP_i\cdots P_{k+1}x)_{i\ge k}$ is
+Cauchy for every $k,x$. Then $(g_ix_i)$ is Cauchy whenever
+\begin{equation}\label{eq:almostorbit}
+ \lim_{k\to\infty}\sup_{i\ge k}d(x_i,P_i\cdots P_{k+1}x_k)=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For fixed $k$, the exact aligned tail starting at $x_k$ is Cauchy,
+so \eqref{eq:almostorbit} and the triangle inequality give the claim.
+\end{proof}
+
+\begin{lemma}[Convergence in measure]\label{l:measurelimits}
+For every starting index $m\ge1$ and every $X\in\mathcal M$, the
+aligned iterates $g_iX_i$, where $X_i=S_{L_i}\cdots S_{L_m}X$,
+converge in $N$.
+\end{lemma}
+
+\begin{proof}
+For compact $X$, take $R>0$ with $X\subset B[R]$. By
+\eqref{eq:parallel} and volume preservation,
+\begin{equation}\label{eq:excess}
+ |(X_i+r)\setminus X_i|\le |(X+r)\setminus X|\longrightarrow0
+ \qquad(r\downarrow0),
+\end{equation}
+as in \cite[Lemma~3.1(ii)]{BBGV}.
+If $|X|=0$ the conclusion in $N$ is immediate. Otherwise set
+$E_i=I_{X_i}(q)$, where $q(x)=|x|^2$, and for $i\ge k\ge m$ put
+$f_{i,k}=P_i\cdots P_{k+1}\mathbf1_{X_k}$ (on $L^1$).
+Since the Haar averages preserve convexity and are self-adjoint under
+integration, iteration of \eqref{eq:convexcost} yields
+\[
+ I_{X_i}(\phi)\le\int \phi f_{i,k}
+\]
+for every continuous convex $\phi$ on $B[R]$. In particular $E_i$
+decreases, since $P_jq=q$. The densities $f_{i,k}$ lie between zero
+and one, have mass $|X|$ and second moment $E_k$.
+For nonempty bounded $A$, the function
+\[
+ |x|^2-\operatorname{dist}(x,A)^2
+ =\sup_{a\in A}(2\langle x,a\rangle-|a|^2)
+\]
+is convex. Applying the comparison with $A=X_i$ yields
+$\int\operatorname{dist}(x,X_i)^2f_{i,k}(x)\,dx\le E_k-E_i$.
+Hence for $r>0$, by \eqref{eq:excess},
+\[
+ \|f_{i,k}-\mathbf1_{X_i}\|_1=2\int_{X_i^c}f_{i,k}
+ \le 2|(X+r)\setminus X|+2r^{-2}(E_k-E_i).
+\]
+Since $E_k-E_i\le E_k-E_\infty\to0$ for $i\ge k$, where
+$E_\infty=\lim_i E_i$, letting $k\to\infty$ and then $r\downarrow0$
+gives \eqref{eq:almostorbit}. By \eqref{eq:aligned-averages} on $L^1(\mathbb R^n)$
+and Lemma~\ref{l:perturb}, the aligned indicators are Cauchy in $L^1$.
+
+For arbitrary $X\in\mathcal M$ and compact $K\subset X$, put
+$K_i=S_{L_i}\cdots S_{L_m}K$. By \eqref{eq:contract},
+$N(g_iX_i,g_iK_i)\le N(X,K)$, independently of boundary choices.
+The compact case gives
+\[
+ \limsup_{i,j\to\infty}N(g_iX_i,g_jX_j)\le2N(X,K).
+\]
+Inner regularity and completeness of the finite-measure algebra yield
+convergence in $N$.
+\end{proof}
+
+\begin{lemma}[Convergence of parallel offsets]\label{l:offsets}
+Fix $m\ge1$, $X\in\mathcal M$, and $r>0$, and let $X_i=S_{L_i}\cdots S_{L_m}X$.
+The sequence $g_i(X_i-r)$ converges in $N$, as does $g_i(X_i+r)$
+when $X$ is bounded.
+\end{lemma}
+\begin{proof}
+Put $Y_i^\pm=X_i\pm r$ and $v_i^\pm=|Y_i^\pm|$, using expansions
+only for bounded $X$. By \eqref{eq:parallel} and volume preservation,
+\[
+ \begin{aligned}
+ Y_{i+1}^+&\subseteq S_{L_{i+1}}Y_i^+, &v_{i+1}^+&\le v_i^+,\\
+ S_{L_{i+1}}Y_i^-&\subseteq Y_{i+1}^-, &v_{i+1}^-&\ge v_i^-,\quad v_i^-\le|X|.
+ \end{aligned}
+\]
+In the measure algebra, symmetrizations preserve inclusion by
+\eqref{eq:contract}. Iterating the respective inclusions therefore gives
+\[
+ N(Y_i^\pm,S_{L_i}\cdots S_{L_{k+1}}Y_k^\pm)=|v_i^\pm-v_k^\pm|.
+\]
+The volumes converge by monotonicity and boundedness, giving
+\eqref{eq:almostorbit}. Apply Lemmas~\ref{l:measurelimits} and
+\ref{l:perturb} in the complete finite-measure algebra.
+\end{proof}
+
+\begin{lemma}[Simultaneous completeness]\label{l:representative}
+On $\mathcal M$, each of the extended pseudometrics $N+H$, $N+H^c$,
+and $N+H+H^c$ is complete.
+\end{lemma}
+\begin{proof}
+The finite-measure algebra is complete in $N$. For the extended
+Hausdorff metric on closed sets, a Cauchy sequence is eventually empty
+or eventually nonempty. In the latter case its distance functions
+converge uniformly to a $1$-Lipschitz function $d$. For fixed $x$,
+nearest points to $x$ in the closed sets stay bounded, and any cluster
+point belongs to $F=\{d=0\}$ at distance $d(x)$. Hence $d=d_F$ by the
+Lipschitz bound, and uniform convergence gives Hausdorff convergence.
+
+Let $Z$ be the $N$-limit of a Cauchy sequence $(A_i)$, with closed
+$H$-limit $C$ and open $H^c$-limit $O$ when required. For each $r>0$,
+eventually $O-r\subset A_i$ and $A_i\subset C+r$ when applicable.
+Passing to the measure limit and letting $r\downarrow0$ gives
+$|O\setminus Z|=0$ and $|Z\setminus C|=0$, respectively; if both limits
+are given, the inclusions also yield $O\subset C$.
+
+If only $O$ is given, remove a countable dense subset of $O^c$ from
+$Z\cup O$; if only $C$ is given, adjoin a countable dense subset of $C$
+to $Z\cap C$. If both are given, choose a countable dense subset $E$
+of $\operatorname{int}C\setminus O$ and a countable subset $D$ of
+$C\setminus E$ dense in $C$ (removing countably many interior points
+preserves density). Then set
+\[
+ T=((Z\cap C)\cup O\cup D)\setminus E.
+\]
+By the compatibility conditions and countability, the modifications
+are null. In the last case, $D$ gives
+$\overline T=C$, and any open subset of $T$ meeting $O^c$ would meet $E$,
+so $\operatorname{int}T=O$. These representatives give the claimed
+completeness.
+\end{proof}
+\begin{lemma}[Geometric limits]\label{l:geolimits}
+Fix $m\ge1$ and $X\in\mathcal M$, and put
+$X_i=S_{L_i}\cdots S_{L_m}X$ for $i\ge m$.
+The aligned iterates $g_iX_i$ are Cauchy in $H^c$ and, for bounded
+$X$, also in $H$.
+\end{lemma}
+
+\begin{proof}
+For arbitrary sets $A,B$ and $r>0$,
+\begin{equation}\label{eq:zero}
+ H(A,B)>2r\quad\Longrightarrow\quad
+ N(A+r,B+r)\ge\omega_n r^n,
+\end{equation}
+where $N$ may be infinite. Indeed, after interchanging the sets if
+necessary, $\operatorname{dist}(x,B)>2r$ for some $x\in A$, so
+$B(x,r)\subseteq(A+r)\setminus(B+r)$ (cf. \cite[Lemma~3.1(i)]{BBGV}).
+The distance to the empty set is understood as infinite.
+
+For bounded $X$, apply \eqref{eq:zero} to the aligned iterates and
+Lemma~\ref{l:offsets} to their $r$-expansions, for arbitrary $r>0$.
+This gives the $H$-Cauchy property. For arbitrary $X\in\mathcal M$, apply
+the same argument to their complements, using
+\[
+ N((g_iX_i)^c+r,(g_jX_j)^c+r)
+ =N(g_i(X_i-r),g_j(X_j-r))\longrightarrow0.
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Lemmas~\ref{l:measurelimits}, \ref{l:geolimits} and \ref{l:representative}
+give the claimed common limit for the proper rotations of
+Proposition~\ref{p:centering}, with compact closure for bounded inputs.
+Proposition~\ref{p:centering} also supplies square-summability; the
+geometric argument requires only \eqref{eq:aligned-averages}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:compact}]
+Take $C=\overline T$ and let $A_i$ be the aligned iterates. By
+Theorem~\ref{t:main}, $H(A_i,C)\to0$. For each $r>0$, eventually
+\[
+ N(A_i,C)\le |(A_i+r)\setminus A_i|+|(C+r)\setminus C|.
+\]
+By \eqref{eq:excess} and compactness of $C$, letting $r\downarrow0$
+after $i\to\infty$ gives $N(A_i,C)\to0$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Ulivelli2026} J. Ulivelli,
+\emph{Iterated Steiner symmetrization of convex bodies always converges in
+shape}, \href{https://arxiv.org/abs/2611.21167}{arXiv:2611.21167} (2026).
+\bibitem{BBGV} G. Bianchi, A. Burchard, P. Gronchi and A. Vol\v{c}i\v{c},
+\emph{Convergence in shape of Steiner symmetrizations}, Indiana Univ.
+Math. J. \textbf{61} (2012), 1695--1710;
+\href{https://arxiv.org/abs/1206.2041}{arXiv:1206.2041}; \href{https://doi.org/10.1512/iumj.2012.61.5087}{doi:10.1512/iumj.2012.61.5087}.
+\bibitem{HY} T. Hirayama and K. Yano,
+\emph{Extremal solutions for stochastic equations indexed by negative
+integers and taking values in compact groups}, Stochastic Process. Appl.
+\textbf{120} (2010), 1404--1423; \href{https://arxiv.org/abs/0907.2587}{arXiv:0907.2587}.
+\bibitem{AP} F. Alvarez and J. Peypouquet,
+\emph{Asymptotic almost-equivalence of abstract evolution systems},
+\href{https://arxiv.org/abs/0904.2157}{arXiv:0904.2157} (2009).
+\bibitem{Gardner} R. J. Gardner, \emph{The Brunn--Minkowski inequality},
+Bull. Amer. Math. Soc. \textbf{39} (2002), 355--405; \href{https://doi.org/10.1090/S0273-0979-02-00941-2}{doi:10.1090/S0273-0979-02-00941-2}.
+\bibitem{Csiszar} I. Csisz\'ar,
+\emph{On infinite products of random elements and infinite convolutions
+of probability distributions on locally compact groups},
+Z. Wahrscheinlichkeitstheorie verw. Gebiete \textbf{5} (1966), 279--295;
+\href{https://doi.org/10.1007/BF00535358}{doi:10.1007/BF00535358}.
+\bibitem{PriorityCertificate} L. Korsi\'c,
+\emph{Priority Certificate for Convergence of Sequences of Subspace
+Symmetrizations up to Rotations}, Zenodo (2026);
+\href{https://doi.org/10.5281/zenodo.24745256}{doi:10.5281/zenodo.24745256}.
+\end{thebibliography}
+\end{document}

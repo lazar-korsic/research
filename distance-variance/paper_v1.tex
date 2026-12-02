@@ -1,10 +1,11 @@
 \documentclass[11pt,a4paper]{amsart}
-\usepackage[a4paper,margin=30mm]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amssymb,mathtools}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Minimizing the variance of interpoint distances in the plane},pdfauthor={Lazar Korsic}}
-\newtheorem{theorem}{Theorem}[section]
+\usepackage{enumitem}
+\setlist{nosep,topsep=3pt}
+\hypersetup{pdftitle={Minimizing the variance of interpoint distances in the plane},pdfauthor={GPT-6.2 Sol}}
+\newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{remark}
@@ -13,10 +14,10 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\ind}{\mathbf{1}}
-\title{Minimizing the variance of interpoint distances in the plane}
-\author{Lazar Korsi\'c}
+\title[Variance of interpoint distances in the plane]{Minimizing the variance of\\ interpoint distances in the plane}
+\author{GPT-6.2 Sol}
 \date{November 25, 2026}
-\subjclass[2020]{60D05, 52A40, 26D15}
+\subjclass[2020]{Primary 60D05; Secondary 52A40, 26D15.}
 \keywords{Geometric probability, interpoint distance, variance, bounded density, negative type}
 \begin{document}
 \begin{abstract}
@@ -74,16 +75,6 @@ minimization considered here. Mean-distance inequalities for convex
 bodies have also been investigated by Bonnet, Gusakova, Th\"ale and
 Zaporozhets \cite{BGTZ}. The present proof is self-contained; in
 particular, it does not require the sharp bound of \cite{BLRS}.
-
-\paragraph{Provenance and verification status.}
-I asked OpenAI's ChatGPT models to investigate the problem, and suggested
-initial experiments with annuli and a possible approach based on unions
-of small disks. The models developed the proof, its bounded-density
-extension, and the manuscript. This note belongs to the AI-generated
-research collection. The argument has been rechecked by AI but has not
-been independently refereed or formally verified. This draft precedes
-completion of my own review. No claim of priority over all existing
-literature is made.
 
 \section{Preliminaries}
 By translation we may assume that the common law $P$ of $X,Y$ has

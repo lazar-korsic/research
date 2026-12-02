@@ -1,0 +1,374 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage{microtype}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyvrb}
+\usepackage{needspace}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Optimal Shift Encoding for Binary Tries}
+\author{Lazar Korsi\'{c}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A$ be a set of $n$ distinct $K$-bit integers. We seek a circular additive shift minimizing the number of edges in the binary trie of the shifted set. We give an explicit algorithm finding an optimal shift in $O(nK)$ time and $O(n)$ auxiliary space. The construction decomposes the trie measure into periodic level functions, derives their transitions from cyclic successive differences of the input, and minimizes their sum using a recurrence over residue classes. The resulting algorithm operates on compact transition representations, with each level processed in $O(n)$ time. We also study the gap between the average and optimal shifted trie measures. We obtain quantitative bounds and matching constructions showing, in particular, that the classical additive bound $2(n-1)$ is asymptotically sharp for families satisfying $K\ll n\ll 2^{K}$.
+
+\end{abstract}
+\noindent\textbf{CCS Concepts:} \textbf{Theory of computation} $\rightarrow$ Data structures design and analysis.\\
+\noindent\textbf{Keywords:} binary tries, shifted encoding, trie measure, periodic functions, optimal shift, analysis of algorithms.
+
+\section{Introduction}
+The shifted-trie encoding considered here goes back to Gupta, Hon, Shah, and Vitter \cite{GHSV07}, who analyzed the trie measure under random shifts and established that the additive gap between the average and optimal shifted trie costs is less than $2(n-1)$. Alanko et al. \cite{ABC25} study the more general setting of a sequence of sets with total cardinality $N$. They give algorithms with running times $O(u + N \log(u))$ and $O(N \log(u)^{2})$, and state that an $O(N \log(u))$ algorithm can be obtained by combining the two approaches ($u=2^{K}$). That construction is omitted from their paper for space reasons.
+
+This paper gives an explicit $O(nK)$-time, $O(n)$-space algorithm for finding an optimal shift of a single set of $n$ distinct $K$-bit integers. Its derivation was developed independently of the omitted construction of Alanko et al. \cite{ABC25}. The asymptotic running time is therefore not presented as an improvement over their stated bound; the contribution is an explicit algorithm with a different mathematical organization and representation.
+
+The algorithm follows from a decomposition of the trie measure into periodic functions, a recurrence for minimizing their sum, and a compact representation of these functions by their transitions. The mathematical derivation also provides the correctness proof, while the complexity follows from the structure of the transition supports. The algorithm consists primarily of sequential scans and merges over contiguous arrays. We analyze it in the word-RAM model, with constant-time arithmetic and comparisons on words large enough to hold an input value, a shift, and intermediate counts of size $O(nK)$.
+
+As an additional result, we study the difference between the average and optimal shifted trie measures. We establish quantitative bounds on this difference and construct matching examples, showing that the classical additive bound $2(n-1)$ is asymptotically sharp in the interior regime $K\ll n\ll 2^{K}$. Thus, the empirical closeness of optimal and average shifts observed by Alanko et al. \cite{ABC25} on their datasets is not a universal consequence of the trie measure.
+
+\section{Mathematical and algorithmic development}
+In a binary trie we can reach any node $v$ at depth $k\geq 0$ from the root by following edges downwards. Assuming the edges are labeled with binary bits, $0$ or $1$, following them down to the node $v$ gives a sequence of $k$ binary bits. It uniquely corresponds to the node $v$.
+
+We may represent the node $v$ with a single integer $x$ whose binary representation ends with this sequence of bits, as well as with the whole residue class $x + 2^{k} \mathbb{Z}$, or symbolically with the remainder $x \bmod 2^{k}$. It is now unambiguous what representing a node with a negative integer means, regardless of what a binary representation of a negative integer is. If a node is represented by an integer $x$, its ancestor $r$ edges above is represented by $\left\lfloor x/2^r\right\rfloor$.
+
+Throughout this section, operations ordinarily defined on numbers are understood to act elementwise when applied to sets, as illustrated below.
+
+\begin{enumerate}
+\item $f(A) = \{ f(x) : x \in  A \}$,
+\item $A+B = \{ a+b : a \in  A \wedge  b \in  B \}$ - the \emph{Minkowski sum},
+\item $x + 2^{r} \mathbb{Z} = \{ x + z\cdot 2^{r} : z \in  \mathbb{Z} \}$ - a residue class,
+\item $\left\lfloor A/2^r\right\rfloor  = \{ \left\lfloor x/2^r\right\rfloor  : x \in  A \}$,
+\item $A \bmod 2^{r} = \{ x \bmod 2^{r} : x \in  A \}$.
+\end{enumerate}
+Compared to the standard definition of the difference operator, the following convention is more convenient here:
+
+\[
+\Delta f(x)=f(x)-f(x-1).
+\]
+\subsection{The trie functions}
+Fix the number of bits $K\geq 1$ and a nonempty set $A \subseteq  [0,2^{K}-1]$. If we encode $A$ with shift $s \in  \mathbb{Z}$ by a binary trie $T(s)$ of depth $K$, then the leaves of $T(s)$ are uniquely represented by $(A+s) \bmod 2^{K}$. For $0\leq r\leq K$ let $f_r(s)$ be the number of nodes in $T(s)$ at depth $K-r$:
+
+\[
+f_r(s) = \left|\left\lfloor \frac{A+s}{2^{r}}\right\rfloor  \bmod 2^{K-r}\right|.
+\]
+Trivially, $f_0 \equiv  |A|$ and $f_K \equiv  1$. The main objective of this paper is to minimize the total number of edges in $T(s)$, but we will count the nodes because they are just one more than edges so they have the same minimizers. The total number of nodes in $T(s)$ is
+
+\[
+F(s) = \sum_{r=0}^{K} f_r(s).
+\]
+Each $f_r$ is periodic---$f_r$ has period $2^{r}$. Indeed, let $s,a \in  \mathbb{Z}$:
+
+\[
+f_r(s+a\cdot 2^{r}) = \left|\left\lfloor \frac{A+s+a\cdot 2^{r}}{2^{r}}\right\rfloor  \bmod 2^{K-r}\right| = \left|\left\lfloor \frac{A+s}{2^{r}}\right\rfloor +a \bmod 2^{K-r}\right|
+\]
+
+\[
+= \left|\left\lfloor \frac{A+s}{2^{r}}\right\rfloor  \bmod 2^{K-r}\right| = f_r(s).
+\]
+Write $X=\left\lfloor \frac{A+s}{2^{r}}\right\rfloor  \bmod 2^{K-r}$ and $Y=\left\lfloor \frac{A+s-1}{2^{r}}\right\rfloor  \bmod 2^{K-r}$. We have $\Delta f_r(s) = |X|-|Y| = |X\setminus Y|-|Y\setminus X|$. Let $a \in  A$; consider the two relations:
+
+\begin{align}
+&\left\lfloor \frac{a+s}{2^{r}}\right\rfloor  \notin  \left\lfloor \frac{A+s-1}{2^{r}}\right\rfloor  + 2^{K-r} \mathbb{Z}\tag{1}\\
+&\left\lfloor \frac{a+s-1}{2^{r}}\right\rfloor  \notin  \left\lfloor \frac{A+s}{2^{r}}\right\rfloor  + 2^{K-r} \mathbb{Z}\tag{2}
+\end{align}
+Every remainder in $X\setminus Y$ and $Y\setminus X$ corresponds to some $a \in  A$ satisfying (1), resp. (2). In both cases, the integer on the left represents the remainder, while the set on the right represents the excluded set. Both (1) and (2) independently imply $\left\lfloor \frac{a+s}{2^{r}}\right\rfloor \neq \left\lfloor \frac{a+s-1}{2^{r}}\right\rfloor$, and particularly:
+
+\begin{equation}
+a+s \equiv  0 (\bmod\; 2^{r}).\tag{3}
+\end{equation}
+Therefore the correspondences between the remainders and the elements of $A$ are bijections. Indeed, if both $a$ and $b$ from $A$ correspond to the same remainder, then $a+s = t\cdot 2^{r}$ and $b+s = u\cdot 2^{r}$, but $t \equiv  u (\bmod\; 2^{K-r})$, so $|t-u|\geq 2^{K-r}$ and $|a-b|=|t\cdot 2^{r}-u\cdot 2^{r}|\geq 2^{K}$ which contradicts $A \subseteq  [0,2^{K}-1]$. This allows us to write:
+
+\begin{equation}
+\Delta f_r(s) = \sum _{a \in  A} (\mathbf{1}_{(1)} - \mathbf{1}_{(2)}).\tag{$*$}
+\end{equation}
+If (3) holds true we can write $a+s = t\cdot 2^{r}$ for some $t \in  \mathbb{Z}$ and (1) is equivalent to:
+
+\begin{align}
+(1) &\Longleftrightarrow  0 \notin  \left\lfloor \frac{A+s-1}{2^{r}}\right\rfloor  - t + 2^{K-r} \mathbb{Z}\notag\\
+&\Longleftrightarrow  0 \notin  \left\lfloor \frac{A+s-1-t\cdot 2^{r}+2^{K}\mathbb{Z}}{2^{r}}\right\rfloor\notag\\
+&\Longleftrightarrow  0 \notin  \left\lfloor \frac{A-a-1+2^{K}\mathbb{Z}}{2^{r}}\right\rfloor\notag\\
+&\Longleftrightarrow  [0,2^{r}-1] \cap  A-a-1+2^{K}\mathbb{Z} = \varnothing\notag\\
+&\Longleftrightarrow  [1,2^{r}] \cap  A-a+2^{K}\mathbb{Z} = \varnothing\tag{4}
+\end{align}
+while (2) is equivalent to:
+
+\begin{align}
+(2) &\Longleftrightarrow  0 \notin  \left\lfloor \frac{A+s}{2^{r}}\right\rfloor  - (t-1) + 2^{K-r} \mathbb{Z}\notag\\
+&\Longleftrightarrow  -1 \notin  \left\lfloor \frac{A+s-t\cdot 2^{r}+2^{K}\mathbb{Z}}{2^{r}}\right\rfloor\notag\\
+&\Longleftrightarrow  -1 \notin  \left\lfloor \frac{A-a+2^{K}\mathbb{Z}}{2^{r}}\right\rfloor\notag\\
+&\Longleftrightarrow  [-2^{r},-1] \cap  A-a+2^{K}\mathbb{Z} = \varnothing\tag{5}
+\end{align}
+The fact that (1) and (2) both imply (3) and that (3) implies $(1)\Longleftrightarrow(4)$ and $(2)\Longleftrightarrow(5)$ means:
+
+\begin{equation}
+(1) \Longleftrightarrow (3)\wedge(4),\qquad (2)\Longleftrightarrow (3)\wedge(5).\tag{$**$}
+\end{equation}
+It is more practical here to interpret (4) and (5) as $d_+(a) > 2^{r}$ and $d_-(a) > 2^{r}$ where, for any $s \in  \mathbb{Z}$, $d_+(s)$ and $d_-(s)$ denote the absolute differences between $s$ and the first greater, resp. first lesser element in $A + 2^{K} \mathbb{Z}$ relative to $s$. With these notations and ($**$) we can finally rewrite ($*$) as:
+
+\begin{equation}
+\Delta f_r(s) = \sum _{a \in  A:(3)} (\mathbf{1}_{d_+(a)>2^{r}} - \mathbf{1}_{d_-(a)>2^{r}}).\tag{6}
+\end{equation}
+\subsection{The minimization recurrence}
+Let $(G,+,\leq )$ be an abelian group with a total translation-compatible order. Fix $K \in  \mathbb{N}$ and for $0\leq r\leq K$ let $h_r: \mathbb{Z}\to G$ be a function with a period $2^{r}$, write $h = (h_0,\ldots ,h_K)$. For $0\leq r\leq K$ we define functionals $M_r$:
+
+\begin{equation}
+M_r[h]:\mathbb{Z}\to G, M_r[h](x) = \min\left(\sum_{i=r}^{K}h_i\right)(x+2^{r}\mathbb{Z}).\tag{7}
+\end{equation}
+By definition, $M_r[h]$ has period $2^{r}$. Considering that $h_r(x+2^{r}\mathbb{Z}) = \{h_r(x)\}$, we can pull that term out of this $\min$ and for $r<K$ split the progression in two: $x+2^{r}\mathbb{Z} = (x+2^{r+1}\mathbb{Z}) \cup  (x+2^{r}+2^{r+1}\mathbb{Z})$ to derive the following recurrence from (7):
+
+\begin{equation}
+M_r[h](x) = h_r(x) + \min\left(M_{r+1}[h](x), M_{r+1}[h](x+2^{r})\right).\tag{8}
+\end{equation}
+The minimum is only one possible aggregation of candidate values; other aggregation rules compatible with this decomposition can lead to analogous recurrences.
+
+We may take $G=\mathbb{Z}^{n}$ with lexicographic order. Specifically, set $G=\mathbb{Z}^{2}$ and $h_r = (f_r,i_r)$ where $f_r$ is the function from the previous subsection and $i_r(x) = (x \bmod 2^{r})-(x \bmod 2^{r-1})$ for $r\geq 1$, so $i_r(x) \in \{0,2^{r-1}\}$; separately $i_0 := 0$. Now $M_0[h](0)$ is the minimal value of $(F(x),x \bmod 2^{K})$, which contains a minimizing shift in the second coordinate.
+
+We now fix this choice of $h$. It is not unique: additional coordinates may be inserted after the trie-cost coordinate to select a particular minimizing shift, or before it to impose suitable restrictions on the admissible shifts.
+
+If $f$ has period $2^{r}$, then $|\operatorname{supp}(\Delta f) \bmod 2^{r}|$ is the number of transitions of $f$ in one period. The formula (6) (or essentially (3) already) gives $\operatorname{supp}(\Delta f_r) \subseteq  -A + 2^{r} \mathbb{Z}$ and for $r\geq 1$ we have:
+
+\begin{align}
+&\operatorname{supp}(\Delta h_r) \subseteq  \operatorname{supp}(\Delta f_r) \cup  \operatorname{supp}(\Delta i_r) \subseteq  (-A + 2^{r} \mathbb{Z}) \cup  2^{r-1} \mathbb{Z}\notag\\
+&\Longrightarrow  \operatorname{supp}(\Delta M_r[h]) \subseteq  (\cup _{r\leq i\leq K} \operatorname{supp}(\Delta h_i)) + 2^{r} \mathbb{Z} \subseteq  (-A + 2^{r} \mathbb{Z}) \cup  2^{r-1} \mathbb{Z}\notag\\
+&\Longrightarrow  |\operatorname{supp}(\Delta M_r[h]) \bmod 2^{r}| \leq  |A| + 2\tag{9}
+\end{align}
+and
+\begin{equation}
+|\operatorname{supp}(\Delta(M_r[h]-h_r))\bmod 2^r|\le |A|+2.\tag{10}
+\end{equation}
+
+so both $M_r[h]$ and $M_r[h]-h_r$ (which is the intermediate $\min$ function in the recursion (8) and it too has period $2^{r}$) have at most $|A|+2$ transitions in one period, while for the $M_0[h]$ this holds trivially.
+
+The recursion reacts linearly to constants added to $h_r$ functions. Write $h+c = (h_0+c_0,\ldots ,h_K+c_K)$, where these $c_i \in  G$ are constants. The transition supports are unchanged and we have
+
+\begin{equation}
+M_r[h+c] = M_r[h] + \sum_{i=r}^{K} c_i.\tag{11}
+\end{equation}
+\subsection{The algorithm}
+This algorithm assumes the input set $A$ is given presorted (or we shall just sort it initially), and returns the shift coordinate of $M_0[h](0)$ that describes the shift. Set $n=|A|$. The coordinate values of any function that we will use in the algorithm are bounded by $O(nK)$ and $O(2^{K})$, so we also assume that all arithmetic operations we use are $O(1)$.
+
+A periodic function is stored as the sequence of its transitions in one period, sorted by position, and a sentinel value at $0$. As we scan transitions in order, they "update" the value of the function, so a single transition stores this new value. Since we are just outputting the shift and not the trie cost at it, (11) allows us to use $f_r - f_r(0)$ instead of $f_r$ for easier computation.
+
+We also maintain a sequence of $d_+(a)$ and $d_-(a)$ values for all $a \in  A$, sorted by the remainder of $a$ modulo appropriate power of $2$. This sequence can be initialized easily in $O(n)$ time and sorted by $a \bmod 2^{K}$ because $A$ is also sorted this way. We call it the \emph{generator sequence}.
+
+The primitive procedures, or \emph{primitives}, of this algorithm are:
+
+\begin{enumerate}
+\item \textbf{resort} - Takes the generator sequence sorted by $a \bmod 2^{r}$ and resorts it by $a \bmod 2^{r-1}$. It splits the input sequence at the place where the $(r-1)$ bit changes from $0$ to $1$ and merges the two halves. It runs in $O(n)$ time.
+\item \textbf{generate} - Takes the generator sequence sorted by $a \bmod 2^{r}$ and stores $h_r = (f_r-f_r(0),i_r)$. We group the input sequence by $a \bmod 2^{r}$, calculate the partial sums using the formula in (6), and insert the known transitions of $i_r$. It runs in $O(n)$ time.
+\item \textbf{add} - Takes two functions $f$ and $g$ with a common period $2^{r}$ and stores their sum. It merges their transition sequences and does linear post-processing on it so it runs in $O(|\operatorname{supp}(\Delta f) \bmod 2^{r}| + |\operatorname{supp}(\Delta g) \bmod 2^{r}|)$ time.
+\item \textbf{fold} - Takes a function $f$ with a period $2^{r}$ and stores the function $x \mapsto  \min(f(x),f(x+2^{r-1}))$. It finds the midvalue $f(2^{r-1})$, splits the transition sequence at the first position $\geq 2^{r-1}$, merges the two halves and does linear post-processing on it so it runs in $O(|\operatorname{supp}(\Delta f) \bmod 2^{r}|)$.
+\end{enumerate}
+The high-level pseudo-code is roughly this:
+
+\begin{verbatim}
+	A <- input
+	G <- generator_sequence(A)
+	M <- generate(G)
+	repeat K times:
+		G <- resort(G)
+		M <- add(fold(M), generate(G))
+	return (second coordinate of) M(0)
+\end{verbatim}
+The input sequence $A$ participates once in initializing the \emph{generator sequence} so we count $O(n)$ time and space. The sequence $G$ constantly has length $n$ and participates $K$ times in \textbf{resort} and $K+1$ times in \textbf{generate} so we count $O(nK)$ time and $O(n)$ space. The $i$-th invocation of \textbf{generate}$(G)$ returns $h_{K-i}$ and the $i$-th assignment to $M$ stores $M_{K-i}[h]$. By (9) and (10), each invocation of \textbf{fold} and \textbf{add} takes $O(n)$ time and $M$ uses $O(n)$ space at any moment. Altogether, the algorithm runs in $O(nK)$ time and uses $O(n)$ space. An optional initial sort does not increase this complexity because $n\log(n)=O(nK)$. Even with this sort, the algorithm consists almost entirely of sequential scans and merges over contiguous arrays, giving it good memory locality.
+
+\section{Optimal-average gap analysis}
+Fix the number of bits $K$. For a set $A \subseteq  [0,2^{K}-1]$, let $T(A,s)$ be the binary trie that encodes $A$ with shift $s \in  \mathbb{Z}$, and let $C(A,s)$ be its number of edges. Define:
+
+\begin{align*}
+&\operatorname{opt}(A) = \min_s C(A,s),\\
+&\operatorname{avg}(A) = 2^{-K} \sum_{s=0}^{2^{K}-1} C(A,s),\\
+&\Delta (A) = \operatorname{avg}(A) - \operatorname{opt}(A).
+\end{align*}
+We seek to estimate the maximum of $\Delta (A)$ over all sets of fixed cardinality $n=|A|$.
+
+Write $a_0 < ... < a_{n-1}$ for the elements of $A$, put $a_n = a_0 + 2^{K}$ and let $d_i = a_{i+1} - a_i$. Denote by $b_i$ and $h_i$ the bit widths of $d_i$ and $a_i\mathbin{\mathrm{xor}} a_{i+1}$, respectively. We have:
+
+\begin{align}
+&\operatorname{avg}(A) = -2 + \sum_{i=0}^{n-1} (b_i + d_i 2^{1-b_i})\tag{12}\\
+&C(A,0) = -1 + \sum_{i=0}^{n-1} h_i\tag{13}
+\end{align}
+Define
+
+\[
+\delta _i = (h_i - b_i) + 2\left(1 - \frac{d_i}{2^{b_i}}\right).
+\]
+Assuming $n\geq 2$, it follows that $0<\delta _i\leq K$ for $i < n-1$, while $1 < \delta _{n-1} \leq  K+1$. Without loss of generality, assume that $A$ has been shifted optimally, so that $\operatorname{opt}(A) = C(A,0)$. Consequently:
+
+\[
+\Delta (A) = -1 + \sum_{i=0}^{n-1} (2 - \delta _i) < 2(n-1).
+\]
+This recovers the bound of Gupta et al. \cite{GHSV07}. Define $\ell (A) \in  ℝ$ by
+
+\[
+\Delta (A) = (n-1) \cdot (2 - 2^{-\ell (A)}).
+\]
+Our objective is now to bound $\ell (A)$.
+
+\begin{lemma}[Kraft inequality] Let $T$ be a rooted binary tree with $n$ leaves, possibly containing unary nodes, and let $S$ be any set of $m < n$ branching nodes (nodes with two children). Then the average number of nodes of $S$ on a root-to-leaf path is at least
+\[
+\log_2\!\left(\frac{n}{n-m}\right).
+\]
+\end{lemma}
+\begin{proof} We may assume that $S$ minimizes the average among all selections of $m$ branching nodes. If a node of $S$ has a branching descendant outside $S$, exchanging them decreases this average. Hence $S$ is downward-closed on branching nodes. For each leaf $x$, let $q_x$ be the number of nodes of $S$ on its path. Counting the branching nodes of $S$ through their descendant leaves gives
+\[
+m = \sum _x (1 - 2^{-q_x}).
+\]
+Since $1 - 2^{-t}$ is concave, Jensen's inequality yields
+
+\[
+\frac{m}{n} \leq  1 - 2^{-\frac{1}{n}\sum_x q_x}.
+\]
+Rearranging this proves the lemma.\end{proof}
+\begin{theorem} If $K\geq 4$ and $3 + \sqrt{2K-7} < \log_2(n) < K$, then
+\[
+\ell (A) < \sqrt{2L} - \frac{1}{2} \log_2(L) + 3.6,
+\]
+where $L = K - \log_2(n)$.
+
+\end{theorem}
+\begin{proof} For each integer $r\geq 1$ define
+\[
+D_r(A) = \{ \text{lowest common ancestor of }a_i\text{ and }a_{i+1}\text{ in }T(A,0) : 0 \leq  i < n-1, \delta _i < 2^{-r} \}.
+\]
+Every branching node is the lowest common ancestor of exactly one pair of consecutive leaves. By the definition of $\ell (A)$,
+
+\begin{equation}
+(n-1) 2^{-\ell (A)} = -1 + \sum_{i=0}^{n-1} \delta _i > \sum_{i=0}^{n-2} \delta _i.\tag{14}
+\end{equation}
+Each $\delta _i$ is at least half the sum of $2^{-r}$ over the indices $r\geq 1$ for which $\delta _i\geq 2^{-r}$. Therefore,
+
+\[
+\sum_{i=0}^{n-2} \delta _i \geq  \sum_{r=1}^{\infty} 2^{-r} ((n-1) - |D_r(A)|),
+\]
+which together with (14) gives
+
+\[
+\sum_{r=1}^{\infty} 2^{-r} (n - |D_r(A)|) < 2(n-1) 2^{-\ell (A)} + 1.
+\]
+Cutting the sum at an arbitrary integer $R\geq 1$, applying Jensen's inequality to $-\log_2$, and rearranging, we obtain
+
+\begin{equation}
+\sum_{r=1}^{R} \log_2\!\left(\frac{n}{n - |D_r(A)|}\right) > R \log_2\!\left(\frac{nR}{2(n-1) 2^{-\ell (A)} + 1}\right) - \frac{R(R+1)}{2}.\tag{15}
+\end{equation}
+Call an edge \emph{unary} if its parent has only one child. Along each root-to-leaf path, every node of $D_r(A)$ is followed by at least $r$ unary edges before the next branching. These stretches are disjoint, and the sets $D_r(A)$ are nested. Thus, summing their occurrences over $r\geq 1$ counts no more than the unary edges on the path. By the Kraft's inequality, the average number of nodes from $D_r(A)$ on such a path is at least $\log_2\!\left(\frac{n}{n - |D_r(A)|}\right)$. Applying the Kraft's inequality also to the set of all branching nodes, their average number on a path is at least $\log_2(n)$. Since every path has $K$ edges, we conclude
+
+\[
+\sum_{r=1}^{\infty} \log_2\!\left(\frac{n}{n - |D_r(A)|}\right) \leq  L,
+\]
+which together with (15) gives:
+
+\begin{equation}
+L > R \log_2\!\left(\frac{nR}{2(n-1) 2^{-\ell (A)} + 1}\right) - \frac{R(R+1)}{2}.\tag{16}
+\end{equation}
+Put $t = \min(\ell (A),\log_2(n))$. Since
+
+\[
+2(n-1) 2^{-\ell (A)} + 1 \leq  3n2^{-t},
+\]
+inequality (16) implies
+
+\[
+L > R\left(t + \log_2\!\left(\frac{R}{3}\right)\right) - \frac{R(R+1)}{2}.
+\]
+For $t\leq 4$, we immediately have $t < \sqrt{2L} + 4$. Otherwise, choose $R = \left\lfloor t\right\rfloor \geq 4$. We obtain
+
+\[
+L > Rt - \frac{R(R+1)}{2} \geq  \frac{t^{2}}{2} - t,
+\]
+which again implies $t < \sqrt{2L} + 4$. By hypothesis, $\log_2(n) > \sqrt{2L} + 4$, so necessarily $\ell (A) < \log_2(n)$. Hence
+
+\[
+2(n-1) 2^{-\ell (A)} + 1 < 3n2^{-\ell (A)},
+\]
+and (16) becomes
+
+\begin{equation}
+\ell (A) < \frac{L}{R} + \frac{R+1}{2} - \log_2\!\left(\frac{R}{3}\right).\tag{17}
+\end{equation}
+Choose $R = \max\bigl(1,\lfloor \sqrt{2L}\rfloor\bigr)$ and write $s = \sqrt{2L}$. Then $|s-R| < 1$, $R\geq 1$ and $s/R < 2$. Consequently,
+
+\[
+\frac{L}{R} + \frac{R+1}{2} = s + \frac{(s-R)^{2}}{2R} + \frac{1}{2} < s + 1,
+\]
+and $\log_2\!(s/R) < 1$. Substituting into (17) yields
+
+\[
+\ell (A) < s - \log_2(s) + 2 + \log_2(3) < \sqrt{2L} - \frac{1}{2} \log_2(L) + 3.6,
+\]
+as claimed.\end{proof}
+\subsection{Matching construction}
+We now show that the preceding bound is sharp up to an additive constant. Assume $L\geq 2$, and put $c = \lceil \log_2 n\rceil$. Choose the largest integer $T\geq 1$ satisfying
+
+\[
+1 + \frac{T(T+1)}{2} \leq  K-c,
+\]
+and put $M = c-T$.
+
+This choice is possible since $K-c$ is an integer and $K-c \leq  L < K-c+1$. Moreover, maximality of $T$ gives
+
+\begin{equation}
+T^{2} + T + 2 \leq  2L < T^{2} + 3T + 4.\tag{18}
+\end{equation}
+In particular, $T < \sqrt{2L} < \log_2(n)-4 < c$ by the theorem's hypothesis, so $M\geq 1$.
+
+Begin with a complete binary tree of height $c$. Retain exactly $n$ leaves recursively: a subtree assigned $m\geq 2$ leaves distributes them as evenly as possible between its two children; if $m=1$, retain any one descendant leaf.
+
+We now stretch the edges. Leave the first $M$ branching levels unchanged and insert one common unary level beneath them. At each subsequent level $j = 1,\ldots ,T$, replace each outgoing edge by a path of length j+1, repeating its binary label along the entire path. Finally, extend every leaf by common unary edges until its depth is exactly $K$. The resulting trie represents a set $A$ of $n$ distinct $K$-bit integers.
+
+To estimate $\ell (A)$, recall that
+
+\[
+(n-1) 2^{-\ell (A)} \leq  -1 + \sum_{i=0}^{n-1} \delta _i.
+\]
+At staircase level $j$, each branching node contributes at most $2^{1-j}$, and there are at most $2^{M+j-1}$ such nodes. The complete top and the cyclic boundary together contribute less than $3\cdot 2^{M}$. Consequently,
+
+\[
+(n-1) 2^{-\ell (A)} < (T+3) 2^{M}.
+\]
+Since $n-1 \geq  2^{c-1}$, we obtain
+
+\[
+\ell (A) > T-1 - \log_2(T+3).
+\]
+Using (18), an elementary estimate gives
+
+\[
+T-1 - \log_2(T+3) > \sqrt{2L} - \frac{1}{2} \log_2(L) - 3.9.
+\]
+Therefore,
+
+\[
+\ell (A) > \sqrt{2L} - \frac{1}{2} \log_2(L) - 3.9.
+\]
+Thus the upper bound is sharp up to an additive constant for every $n,K$ satisfying the theorem's hypotheses and $L\geq 2$.
+
+\par\bigskip
+\noindent\textbf{Declaration of AI assistance.}
+OpenAI's ChatGPT assisted with the writing and presentation of the author's mathematical and algorithmic results. The optimal-average gap analysis was developed primarily by ChatGPT, with the author directing its scope, reviewing the arguments, and collaborating on their final exposition. The author assumes responsibility for the final mathematical content.
+
+\begin{thebibliography}{GHSV07}
+\bibitem[ABC+25]{ABC25}
+Jarno N. Alanko, Ruben Becker, Davide Cenzato, Travis Gagie, Sung-Hwan Kim, Bojana Kodric, and Nicola Prezza.
+\newblock The Trie Measure, Revisited.
+\newblock In \emph{36th Annual Symposium on Combinatorial Pattern Matching (CPM 2025)}, LIPIcs 331, article 19, pp.~19:1--19:20, 2025.
+\newblock \href{https://doi.org/10.4230/LIPIcs.CPM.2025.19}{doi:10.4230/LIPIcs.CPM.2025.19}; arXiv:2504.10703.
+\bibitem[GHSV07]{GHSV07}
+Ankur Gupta, Wing-Kai Hon, Rahul Shah, and Jeffrey Scott Vitter.
+\newblock Compressed data structures: Dictionaries and data-aware measures.
+\newblock \emph{Theoretical Computer Science}, 387(3):313--331, 2007.
+\newblock \href{https://doi.org/10.1016/j.tcs.2007.07.042}{doi:10.1016/j.tcs.2007.07.042}.
+\end{thebibliography}
+\end{document}
