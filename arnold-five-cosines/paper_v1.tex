@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\title{Bounded components and arbitrarily large closed curves\\in Arnold's five-cosine plane}
+\author{Research note for inspection}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the specific linear plane in Arnold's example recorded by Zorich, we construct
+strict sublevel circuits enclosing disks of unbounded radius. Together with a
+grid estimate at the other energies, this proves that every level component
+is compact. Regular closed contours nevertheless enclose arbitrarily large
+disks at energies approaching one from below. The proof uses the arithmetic
+of the five prescribed wave vectors and the reflection symmetry of the
+untranslated potential.
+\end{abstract}
+\section{The problem}
+Put $u_k=(\cos(2\pi k/5),\sin(2\pi k/5))$ and
+$V(X)=\sum_{k=0}^4\cos(2\pi u_k\cdot X)$ for $X\in\R^2$.
+Zorich records Arnold's questions about open lines and a common size bound
+in \cite[\S1.5, Problem 2]{Z}. The induced metric of the original plane
+in $\R^5$ differs from this planar metric by the constant factor
+$\sqrt{5/2}$ on lengths, since $\sum u_ku_k^T=(5/2)I$.
+Maltsev studies the phase-family alternatives in \cite{M24}
+and the restriction to a single possible open-line energy for dihedrally
+symmetric families in \cite{M25}. We work throughout at phase zero.
+\begin{theorem}
+Every connected component of $V^{-1}(c)$ is compact for every real $c$.
+For each $c\ne1$ the diameters at that level have a common finite bound.
+For every $R>0$ there is a regular value $c<1$ with a smooth closed
+component enclosing the disk $B(0,R)$. Such values may be chosen tending
+to $1$. Thus neither diameter nor length has a uniform bound across levels.
+\end{theorem}
+
+\section{A grid away from energy one}
+Write $a=(\sqrt5-1)/4=\cos(2\pi/5)$, $b=-1/2-a=\cos(4\pi/5)$,
+$s=\sin(2\pi/5)$, $t=\sin(4\pi/5)$ and $\phi=s/t=(1+\sqrt5)/2$.
+Pairing waves gives
+\[
+ V(x,y)=\cos(2\pi x)+2\cos(2\pi ax)\cos(2\pi sy)
+                         +2\cos(2\pi bx)\cos(2\pi ty).
+\]
+On $x=n\in\mathbb Z$ we have $|V(n,y)-1|\le4|\cos(2\pi an)|$
+for every $y$, since $\cos(2\pi bn)=(-1)^n\cos(2\pi an)$.
+For any $\delta>0$ the integers with $4|\cos(2\pi an)|<\delta$
+have bounded gaps. Indeed, inverse iterates under rotation by $a$ of the open
+target set cover the circle, and finitely many suffice by compactness.
+Take $\delta=|c-1|$. These lines and their images under rotation by
+$2\pi/5$ give parallelogram cells of uniformly bounded diameter.
+Their edges are strictly above $c$ if $c<1$, and strictly below $c$ if
+$c>1$. This bounds every component at $c$. For $c<1$ it also bounds
+every component of $\{V<c\}$.
+
+\section{A strict circuit at energy one}
+We use the Fibonacci numbers $F_0=0,F_1=1$. Take $j=3k+1$,
+$L=F_j\ge1000$, $m=F_{j+1}$ and $E=\phi L-m$.
+Both $L,m$ are odd. Binet's formula gives
+$|E|=\phi^{-j}$ and $L|E|\le(1+\phi^{-2j})/\sqrt5<0.448$.
+Put $Y=L/(4t)$, so $tY=L/4$ and $sY=(m+E)/4$.
+We construct a graph $y=Y+z(x)$ for $0\le x\le Y/3$ on which
+$V\le 1-0.7/L^2$.
+
+\paragraph{Clearance at integer columns.}
+If $n$ is within distance one of $[0,Y/3]$, then
+$|n|\le L/(12t)+1\le0.15L$.
+Write $C_n=\cos(2\pi an)$, $S_n=\sin(2\pi an)$ and $e=(-1)^n$.
+We have $|C_n|\ge 2/L$. To see this, let $d=|(\sqrt5-1)n-r|\le1$,
+where $r$ is the nearest odd integer. Then
+$|C_n|=\sin(\pi d/2)$ and
+\[
+ d\ge\frac1{2\sqrt5|n|+1}\ge\frac1{0.30\sqrt5 L+1}.
+\]
+Indeed the nonzero integer $5n^2-(n+r)^2$ has absolute value at least one,
+and $|\sqrt5n+(n+r)|\le2\sqrt5|n|+1$.
+Using monotonicity of sine and $\sin u\ge0.99u$ for $0\le u\le0.01$
+at the lower endpoint gives the claim.
+
+\paragraph{Choosing a height for each column.}
+Let $\sigma=\sin(\pi m/2)$ and $\tau=\sin(\pi L/2)$.
+For $y=Y+z$ write $p=\cos(2\pi sy)$, $q=\cos(2\pi ty)$ and
+\[
+ P=-\sigma(\pi E/2+2\pi sz),\qquad Q=-\tau 2\pi tz.
+\]
+Then $Q=\kappa P+d_0$, where
+$\kappa=\tau t/(\sigma s)$ and $d_0=\tau(t/s)\pi E/2$, with
+$|d_0|<0.45/L$. Choose $z=z_n$ by the linear equation
+$P+eQ=w=-\operatorname{sgn}(C_n)/L$.
+The absolute slope is at least $2\pi(s-t)$, so
+\[
+ |z_n|\le\frac{1+0.448\pi/2}{2\pi(s-t)L}<\frac{0.75}{L}.
+\]
+This bounds $|P|<5.2/L$, $|Q|<2.8/L$. The exact quantities are
+$p=\sin P$, $q=\sin Q$. Thus
+$|p-P|+|q-Q|<28/L^3$. The other needed combination satisfies
+\[
+ aP-e bQ=\frac{a-e b\kappa}{1+e\kappa}w
+       -\frac{e(a+b)}{1+e\kappa}d_0 .
+\]
+For $e\kappa=\pm1/\phi$ the first coefficient is $\pm1/2$,
+respectively. The second has absolute value less than $1.31$.
+Consequently, on each chosen plateau,
+\[
+ |p+e q-w|<28/L^3,\qquad |ap-e bq|<1.10/L .
+\]
+
+\paragraph{Controlling the graph between columns.}
+Set $z(x)=z_n$ on $|x-n|\le1/8$ and interpolate linearly between
+successive plateaus. On the whole graph $|p|<5.2/L$ and $|q|<2.8/L$.
+At distance at least $1/8$ from all integers we have
+$V\le\cos(\pi/4)+16/L<0.73$.
+
+On a plateau put $h=x-n$. Taylor expansion of the two paired waves gives
+\[
+ V-1=-2\sin^2(\pi h)+2C_n(p+e q)-4\pi S_n(ap-e bq)h+T,
+\]
+where $|T|\le4\pi^2(a^2|p|+b^2|q|)h^2<10\pi^2h^2/L$.
+Here $\sin(2\pi bn)=-eS_n$. On the plateau we use the bound\par\noindent
+$2(\sin(\pi h)/(\pi h))^2-10/L>1.5$, with the continuous value at zero.
+It follows that
+\[
+ \begin{split}
+ V-1&\le-4/L^2+56/L^3-1.5\pi^2h^2+4\pi(1.10/L)|h|\\
+    &\le \big[-4+56/L+16(1.10)^2/6\big]/L^2
+       <-0.7/L^2 .
+ \end{split}
+\]
+This last maximization is over all real $h$. It is the clearance needed
+at the most nearly resonant columns.
+
+\paragraph{Reflection and separation.}
+The positive vertical ray is a reflection axis. Its next reflection ray to
+the right makes angle $\pi/10$ with it: evenness and permutation of the
+waves give rotations through $\pi/5$ and reflections in axes separated by
+$\pi/10$. The graph begins on the vertical ray and ends beyond its neighbor,
+as $(Y+0.75/L)\tan(\pi/10)<Y/3$. Stop the graph at first contact with the
+neighbor. Its interior lies in the open sector. The twenty reflected copies
+join to a simple closed curve of winding number one about the origin.
+Their interiors lie in disjoint sectors. The curve has radius at least
+$Y-0.75/L$ everywhere and hence encloses $B(0,Y-1)$.
+It lies in $\{V\le1-0.7/L^2\}$ by exact symmetry.
+These disks exhaust the plane, so each connected component of $V^{-1}(1)$
+is inside one such circuit. All level components are closed subsets of the
+plane, and the asserted compactness follows.
+
+\section{The enclosing regular contours}
+Choose a regular $c\in(1-0.7/L^2,1)$, possible by Sard's theorem.
+The circuit lies in a bounded component $U$ of $\{V<c\}$ by the grid
+argument. Its outer boundary is a regular level circle. Indeed $\partial U$
+is compact and locally a smooth arc, since near each boundary point the
+regular level has one sublevel side, all in $U$. A compact one-manifold has
+finitely many circle components. Jordan separation and connectedness of $U$
+give the unique outer circle. This circle encloses the circuit and the
+disk $B(0,Y-1)$. Its diameter is at least $2(Y-1)$, and the two arcs
+joining a diametral pair each have length at least that diameter. Letting
+$j$ increase proves the theorem. The construction gives the same conclusion
+for \emph{each} regular $c$ in the indicated interval for its chosen $L$.
+
+\begin{thebibliography}{9}
+\bibitem{Z} A. Zorich, \href{https://webusers.imj-prg.fr/~anton.zorich/Papers/zorich_how_do.pdf}{How do the leaves of a closed 1-form wind around a surface?}, in \emph{Pseudoperiodic Topology}, \S1.5.
+\bibitem{M24} A. Ya. Maltsev, \href{https://arxiv.org/abs/2309.01475}{On the Novikov problem with a large number of quasiperiods and its generalizations}, Proc. Steklov Inst. Math. \textbf{325} (2024), 163--176.
+\bibitem{M25} A. Ya. Maltsev, \href{https://arxiv.org/abs/2505.07657}{The Novikov problem for dihedral symmetry potentials}, J. Math. Sci. \textbf{294} (2025), 906--914.
+\end{thebibliography}
+\end{document}
